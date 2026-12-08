@@ -8,6 +8,13 @@
       "when": 1796736022175,
       "tag": "0000_high_red_shift",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796737759894,
+      "tag": "0001_typical_magneto",
+      "breakpoints": true
     }
   ]
 }
