@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start"
 import { contactMessageSchema } from "./schemas"
-import { db } from "#/lib/db/index.ts"
-import { contactMessage } from "#/lib/db/schema/index.ts"
+import { db } from "#/lib/db"
+import { contactMessage } from "#/lib/db/schema"
 
 export const submitContactMessage = createServerFn({ method: "POST" })
   .validator(contactMessageSchema)

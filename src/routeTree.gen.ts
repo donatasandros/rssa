@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SiteRouteImport } from './routes/_site'
 import { Route as SiteIndexRouteImport } from './routes/_site/index'
 import { Route as SiteKontaktaiRouteImport } from './routes/_site/kontaktai'
+import { Route as SiteNuotraukosRouteImport } from './routes/_site/nuotraukos'
 import { Route as SiteTaisyklesIndexRouteImport } from './routes/_site/taisykles/index'
 import { Route as SiteTaisyklesBenchrest25RouteImport } from './routes/_site/taisykles/benchrest25'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
@@ -28,6 +29,11 @@ const SiteIndexRoute = SiteIndexRouteImport.update({
 const SiteKontaktaiRoute = SiteKontaktaiRouteImport.update({
   id: '/kontaktai',
   path: '/kontaktai',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteNuotraukosRoute = SiteNuotraukosRouteImport.update({
+  id: '/nuotraukos',
+  path: '/nuotraukos',
   getParentRoute: () => SiteRoute,
 } as any)
 const SiteTaisyklesIndexRoute = SiteTaisyklesIndexRouteImport.update({
@@ -50,12 +56,14 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
   '/kontaktai': typeof SiteKontaktaiRoute
+  '/nuotraukos': typeof SiteNuotraukosRoute
   '/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/taisykles/': typeof SiteTaisyklesIndexRoute
 }
 export interface FileRoutesByTo {
   '/kontaktai': typeof SiteKontaktaiRoute
+  '/nuotraukos': typeof SiteNuotraukosRoute
   '/': typeof SiteIndexRoute
   '/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -65,6 +73,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_site': typeof SiteRouteWithChildren
   '/_site/kontaktai': typeof SiteKontaktaiRoute
+  '/_site/nuotraukos': typeof SiteNuotraukosRoute
   '/_site/': typeof SiteIndexRoute
   '/_site/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -75,16 +84,23 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/kontaktai'
+    | '/nuotraukos'
     | '/taisykles/benchrest25'
     | '/api/auth/$'
     | '/taisykles/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/kontaktai' | '/' | '/taisykles/benchrest25' | '/api/auth/$' | '/taisykles'
+    | '/kontaktai'
+    | '/nuotraukos'
+    | '/'
+    | '/taisykles/benchrest25'
+    | '/api/auth/$'
+    | '/taisykles'
   id:
     | '__root__'
     | '/_site'
     | '/_site/kontaktai'
+    | '/_site/nuotraukos'
     | '/_site/'
     | '/_site/taisykles/benchrest25'
     | '/api/auth/$'
@@ -119,6 +135,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteKontaktaiRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/nuotraukos': {
+      id: '/_site/nuotraukos'
+      path: '/nuotraukos'
+      fullPath: '/nuotraukos'
+      preLoaderRoute: typeof SiteNuotraukosRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/taisykles/': {
       id: '/_site/taisykles/'
       path: '/taisykles'
@@ -145,6 +168,7 @@ declare module '@tanstack/react-router' {
 
 interface SiteRouteChildren {
   SiteKontaktaiRoute: typeof SiteKontaktaiRoute
+  SiteNuotraukosRoute: typeof SiteNuotraukosRoute
   SiteIndexRoute: typeof SiteIndexRoute
   SiteTaisyklesBenchrest25Route: typeof SiteTaisyklesBenchrest25Route
   SiteTaisyklesIndexRoute: typeof SiteTaisyklesIndexRoute
@@ -152,6 +176,7 @@ interface SiteRouteChildren {
 
 const SiteRouteChildren: SiteRouteChildren = {
   SiteKontaktaiRoute: SiteKontaktaiRoute,
+  SiteNuotraukosRoute: SiteNuotraukosRoute,
   SiteIndexRoute: SiteIndexRoute,
   SiteTaisyklesBenchrest25Route: SiteTaisyklesBenchrest25Route,
   SiteTaisyklesIndexRoute: SiteTaisyklesIndexRoute,
