@@ -29,6 +29,13 @@
       "when": 1796752081028,
       "tag": "0003_pretty_changeling",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796763051926,
+      "tag": "0004_slim_sunfire",
+      "breakpoints": true
     }
   ]
 }

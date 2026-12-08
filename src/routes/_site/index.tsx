@@ -96,7 +96,7 @@ function RouteComponent() {
           </div>
         </div>
       </section>
-      <section className="py-12 md:py-16 md:py-32">
+      <section className="py-12 sm:py-16 md:py-32">
         <div className="container mx-auto px-8">
           <div className="bg-accent flex w-full flex-col gap-5 overflow-hidden rounded-lg p-8 lg:flex-row lg:items-center lg:gap-16 lg:p-12">
             <div className="flex flex-1 flex-col gap-3 md:gap-4 lg:gap-6">

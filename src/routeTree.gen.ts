@@ -14,10 +14,11 @@ import { Route as ForumRouteImport } from './routes/_forum'
 import { Route as SiteRouteImport } from './routes/_site'
 import { Route as AuthPrisijungimasRouteImport } from './routes/_auth/prisijungimas'
 import { Route as AuthRegistracijaRouteImport } from './routes/_auth/registracija'
-import { Route as ForumForumasRouteImport } from './routes/_forum/forumas'
 import { Route as SiteIndexRouteImport } from './routes/_site/index'
 import { Route as SiteKontaktaiRouteImport } from './routes/_site/kontaktai'
 import { Route as SiteNuotraukosRouteImport } from './routes/_site/nuotraukos'
+import { Route as ForumForumasIndexRouteImport } from './routes/_forum/forumas/index'
+import { Route as ForumForumasCategorySlugRouteImport } from './routes/_forum/forumas/$categorySlug'
 import { Route as SiteTaisyklesIndexRouteImport } from './routes/_site/taisykles/index'
 import { Route as SiteTaisyklesBenchrest25RouteImport } from './routes/_site/taisykles/benchrest25'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
@@ -44,11 +45,6 @@ const AuthRegistracijaRoute = AuthRegistracijaRouteImport.update({
   path: '/registracija',
   getParentRoute: () => AuthRoute,
 } as any)
-const ForumForumasRoute = ForumForumasRouteImport.update({
-  id: '/forumas',
-  path: '/forumas',
-  getParentRoute: () => ForumRoute,
-} as any)
 const SiteIndexRoute = SiteIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -64,6 +60,17 @@ const SiteNuotraukosRoute = SiteNuotraukosRouteImport.update({
   path: '/nuotraukos',
   getParentRoute: () => SiteRoute,
 } as any)
+const ForumForumasIndexRoute = ForumForumasIndexRouteImport.update({
+  id: '/forumas/',
+  path: '/forumas/',
+  getParentRoute: () => ForumRoute,
+} as any)
+const ForumForumasCategorySlugRoute =
+  ForumForumasCategorySlugRouteImport.update({
+    id: '/forumas/$categorySlug',
+    path: '/forumas/$categorySlug',
+    getParentRoute: () => ForumRoute,
+  } as any)
 const SiteTaisyklesIndexRoute = SiteTaisyklesIndexRouteImport.update({
   id: '/taisykles/',
   path: '/taisykles/',
@@ -85,22 +92,24 @@ export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
   '/prisijungimas': typeof AuthPrisijungimasRoute
   '/registracija': typeof AuthRegistracijaRoute
-  '/forumas': typeof ForumForumasRoute
   '/kontaktai': typeof SiteKontaktaiRoute
   '/nuotraukos': typeof SiteNuotraukosRoute
+  '/forumas/$categorySlug': typeof ForumForumasCategorySlugRoute
   '/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/forumas/': typeof ForumForumasIndexRoute
   '/taisykles/': typeof SiteTaisyklesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof SiteIndexRoute
   '/prisijungimas': typeof AuthPrisijungimasRoute
   '/registracija': typeof AuthRegistracijaRoute
-  '/forumas': typeof ForumForumasRoute
   '/kontaktai': typeof SiteKontaktaiRoute
   '/nuotraukos': typeof SiteNuotraukosRoute
+  '/forumas/$categorySlug': typeof ForumForumasCategorySlugRoute
   '/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/forumas': typeof ForumForumasIndexRoute
   '/taisykles': typeof SiteTaisyklesIndexRoute
 }
 export interface FileRoutesById {
@@ -110,12 +119,13 @@ export interface FileRoutesById {
   '/_site': typeof SiteRouteWithChildren
   '/_auth/prisijungimas': typeof AuthPrisijungimasRoute
   '/_auth/registracija': typeof AuthRegistracijaRoute
-  '/_forum/forumas': typeof ForumForumasRoute
   '/_site/kontaktai': typeof SiteKontaktaiRoute
   '/_site/nuotraukos': typeof SiteNuotraukosRoute
   '/_site/': typeof SiteIndexRoute
+  '/_forum/forumas/$categorySlug': typeof ForumForumasCategorySlugRoute
   '/_site/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/_forum/forumas/': typeof ForumForumasIndexRoute
   '/_site/taisykles/': typeof SiteTaisyklesIndexRoute
 }
 export interface FileRouteTypes {
@@ -124,22 +134,24 @@ export interface FileRouteTypes {
     | '/'
     | '/prisijungimas'
     | '/registracija'
-    | '/forumas'
     | '/kontaktai'
     | '/nuotraukos'
+    | '/forumas/$categorySlug'
     | '/taisykles/benchrest25'
     | '/api/auth/$'
+    | '/forumas/'
     | '/taisykles/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/prisijungimas'
     | '/registracija'
-    | '/forumas'
     | '/kontaktai'
     | '/nuotraukos'
+    | '/forumas/$categorySlug'
     | '/taisykles/benchrest25'
     | '/api/auth/$'
+    | '/forumas'
     | '/taisykles'
   id:
     | '__root__'
@@ -148,12 +160,13 @@ export interface FileRouteTypes {
     | '/_site'
     | '/_auth/prisijungimas'
     | '/_auth/registracija'
-    | '/_forum/forumas'
     | '/_site/kontaktai'
     | '/_site/nuotraukos'
     | '/_site/'
+    | '/_forum/forumas/$categorySlug'
     | '/_site/taisykles/benchrest25'
     | '/api/auth/$'
+    | '/_forum/forumas/'
     | '/_site/taisykles/'
   fileRoutesById: FileRoutesById
 }
@@ -201,13 +214,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRegistracijaRouteImport
       parentRoute: typeof AuthRoute
     }
-    '/_forum/forumas': {
-      id: '/_forum/forumas'
-      path: '/forumas'
-      fullPath: '/forumas'
-      preLoaderRoute: typeof ForumForumasRouteImport
-      parentRoute: typeof ForumRoute
-    }
     '/_site/': {
       id: '/_site/'
       path: '/'
@@ -228,6 +234,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/nuotraukos'
       preLoaderRoute: typeof SiteNuotraukosRouteImport
       parentRoute: typeof SiteRoute
+    }
+    '/_forum/forumas/': {
+      id: '/_forum/forumas/'
+      path: '/forumas'
+      fullPath: '/forumas/'
+      preLoaderRoute: typeof ForumForumasIndexRouteImport
+      parentRoute: typeof ForumRoute
+    }
+    '/_forum/forumas/$categorySlug': {
+      id: '/_forum/forumas/$categorySlug'
+      path: '/forumas/$categorySlug'
+      fullPath: '/forumas/$categorySlug'
+      preLoaderRoute: typeof ForumForumasCategorySlugRouteImport
+      parentRoute: typeof ForumRoute
     }
     '/_site/taisykles/': {
       id: '/_site/taisykles/'
@@ -266,11 +286,13 @@ const AuthRouteChildren: AuthRouteChildren = {
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
 interface ForumRouteChildren {
-  ForumForumasRoute: typeof ForumForumasRoute
+  ForumForumasCategorySlugRoute: typeof ForumForumasCategorySlugRoute
+  ForumForumasIndexRoute: typeof ForumForumasIndexRoute
 }
 
 const ForumRouteChildren: ForumRouteChildren = {
-  ForumForumasRoute: ForumForumasRoute,
+  ForumForumasCategorySlugRoute: ForumForumasCategorySlugRoute,
+  ForumForumasIndexRoute: ForumForumasIndexRoute,
 }
 
 const ForumRouteWithChildren = ForumRoute._addFileChildren(ForumRouteChildren)

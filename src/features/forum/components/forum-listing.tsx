@@ -1,0 +1,37 @@
+import { Link } from "@tanstack/react-router"
+import { CategoryList } from "./category-list"
+import type { Post, Category } from "../types"
+import { Button } from "#/components/ui/button"
+
+type ForumListingProps = {
+  posts: Post[]
+  selectedCategory: Category | null
+}
+
+export function ForumListing({ posts, selectedCategory }: ForumListingProps) {
+  return (
+    <div>
+      <div className="mb-6 flex flex-col justify-between border-b pb-4 md:mb-8 md:flex-row md:items-end">
+        <div className="max-md:mb-4">
+          <h1 className="mb-1 text-3xl font-semibold">
+            {selectedCategory?.title ?? "Forumas"}
+          </h1>
+          <p className="text-muted-foreground">
+            {selectedCategory?.description ?? "Pagrindinis forumas"}
+          </p>
+        </div>
+        <Button size="lg" render={<Link to="/forumas" />} className="w-fit">
+          Kurti temą
+        </Button>
+      </div>
+      <div className="flex flex-col max-md:space-y-4 md:flex-row md:space-x-16">
+        <div className="w-full shrink-0 md:w-48">
+          <CategoryList />
+        </div>
+        <div className="min-w-0 flex-1">
+          <pre>{JSON.stringify(posts, null, 2)}</pre>
+        </div>
+      </div>
+    </div>
+  )
+}
