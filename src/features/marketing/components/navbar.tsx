@@ -15,30 +15,8 @@ import {
 } from "#/components/ui/sheet"
 import { MenuIcon } from "lucide-react"
 import { Button } from "#/components/ui/button"
-
-type MenuItem = {
-  title: string
-  url: string
-}
-
-const menu: MenuItem[] = [
-  {
-    title: "Taisyklės",
-    url: "/taisykles",
-  },
-  {
-    title: "Forumas",
-    url: "/forumas",
-  },
-  {
-    title: "Nuotraukos",
-    url: "/nuotraukos",
-  },
-  {
-    title: "Kontaktai",
-    url: "/kontaktai",
-  },
-]
+import { menu } from "./nav"
+import type { MenuItem } from "./nav"
 
 export function Navbar() {
   return (
@@ -92,7 +70,7 @@ export function Navbar() {
 
 function renderMenuItem(item: MenuItem) {
   return (
-    <NavigationMenuItem key={item.title}>
+    <NavigationMenuItem key={item.url}>
       <NavigationMenuLink
         render={<Link to={item.url} />}
         className={navigationMenuTriggerStyle()}
@@ -105,7 +83,7 @@ function renderMenuItem(item: MenuItem) {
 
 function renderMobileMenuItem(item: MenuItem) {
   return (
-    <Link to={item.url} className="text-md font-semibold" key={item.title}>
+    <Link to={item.url} className="text-md font-semibold" key={item.url}>
       {item.title}
     </Link>
   )

@@ -1,3 +1,4 @@
+import { Footer } from "#/features/marketing/components/footer"
 import { Navbar } from "#/features/marketing/components/navbar"
 import { createFileRoute, Outlet } from "@tanstack/react-router"
 
@@ -10,6 +11,7 @@ function RouteComponent() {
     <div>
       <Navbar />
       <Outlet />
+      <Footer />
     </div>
   )
 }
