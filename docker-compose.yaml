@@ -1,0 +1,27 @@
+name: rssa
+
+services:
+  postgres:
+    image: postgres:19
+    container_name: rssa-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rssa
+      POSTGRES_PASSWORD: rssa
+      POSTGRES_DB: rssa
+      TZ: UTC
+    ports:
+      - "5434:5432"
+    volumes:
+      - rssa_pgdata:/var/lib/postgresql
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rssa -d rssa"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    shm_size: 256mb
+
+volumes:
+  rssa_pgdata:
