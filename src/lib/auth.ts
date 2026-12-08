@@ -3,6 +3,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle"
 import { tanstackStartCookies } from "better-auth/tanstack-start"
 import { db } from "#/lib/db"
 import { slugifyText } from "#/lib/slug"
+import bcrypt from "bcrypt"
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
@@ -10,6 +11,10 @@ export const auth = betterAuth({
   }),
   emailAndPassword: {
     enabled: true,
+    password: {
+      hash: (password) => bcrypt.hash(password, 12),
+      verify: ({ hash, password }) => bcrypt.compare(password, hash),
+    },
   },
   user: {
     additionalFields: {

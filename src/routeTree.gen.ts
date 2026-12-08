@@ -9,7 +9,12 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as AuthRouteImport } from './routes/_auth'
+import { Route as ForumRouteImport } from './routes/_forum'
 import { Route as SiteRouteImport } from './routes/_site'
+import { Route as AuthPrisijungimasRouteImport } from './routes/_auth/prisijungimas'
+import { Route as AuthRegistracijaRouteImport } from './routes/_auth/registracija'
+import { Route as ForumForumasRouteImport } from './routes/_forum/forumas'
 import { Route as SiteIndexRouteImport } from './routes/_site/index'
 import { Route as SiteKontaktaiRouteImport } from './routes/_site/kontaktai'
 import { Route as SiteNuotraukosRouteImport } from './routes/_site/nuotraukos'
@@ -17,9 +22,32 @@ import { Route as SiteTaisyklesIndexRouteImport } from './routes/_site/taisykles
 import { Route as SiteTaisyklesBenchrest25RouteImport } from './routes/_site/taisykles/benchrest25'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
+const AuthRoute = AuthRouteImport.update({
+  id: '/_auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForumRoute = ForumRouteImport.update({
+  id: '/_forum',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SiteRoute = SiteRouteImport.update({
   id: '/_site',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthPrisijungimasRoute = AuthPrisijungimasRouteImport.update({
+  id: '/prisijungimas',
+  path: '/prisijungimas',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthRegistracijaRoute = AuthRegistracijaRouteImport.update({
+  id: '/registracija',
+  path: '/registracija',
+  getParentRoute: () => AuthRoute,
+} as any)
+const ForumForumasRoute = ForumForumasRouteImport.update({
+  id: '/forumas',
+  path: '/forumas',
+  getParentRoute: () => ForumRoute,
 } as any)
 const SiteIndexRoute = SiteIndexRouteImport.update({
   id: '/',
@@ -55,6 +83,9 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
+  '/prisijungimas': typeof AuthPrisijungimasRoute
+  '/registracija': typeof AuthRegistracijaRoute
+  '/forumas': typeof ForumForumasRoute
   '/kontaktai': typeof SiteKontaktaiRoute
   '/nuotraukos': typeof SiteNuotraukosRoute
   '/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
@@ -62,16 +93,24 @@ export interface FileRoutesByFullPath {
   '/taisykles/': typeof SiteTaisyklesIndexRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof SiteIndexRoute
+  '/prisijungimas': typeof AuthPrisijungimasRoute
+  '/registracija': typeof AuthRegistracijaRoute
+  '/forumas': typeof ForumForumasRoute
   '/kontaktai': typeof SiteKontaktaiRoute
   '/nuotraukos': typeof SiteNuotraukosRoute
-  '/': typeof SiteIndexRoute
   '/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/taisykles': typeof SiteTaisyklesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/_auth': typeof AuthRouteWithChildren
+  '/_forum': typeof ForumRouteWithChildren
   '/_site': typeof SiteRouteWithChildren
+  '/_auth/prisijungimas': typeof AuthPrisijungimasRoute
+  '/_auth/registracija': typeof AuthRegistracijaRoute
+  '/_forum/forumas': typeof ForumForumasRoute
   '/_site/kontaktai': typeof SiteKontaktaiRoute
   '/_site/nuotraukos': typeof SiteNuotraukosRoute
   '/_site/': typeof SiteIndexRoute
@@ -83,6 +122,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/prisijungimas'
+    | '/registracija'
+    | '/forumas'
     | '/kontaktai'
     | '/nuotraukos'
     | '/taisykles/benchrest25'
@@ -90,15 +132,23 @@ export interface FileRouteTypes {
     | '/taisykles/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
+    | '/prisijungimas'
+    | '/registracija'
+    | '/forumas'
     | '/kontaktai'
     | '/nuotraukos'
-    | '/'
     | '/taisykles/benchrest25'
     | '/api/auth/$'
     | '/taisykles'
   id:
     | '__root__'
+    | '/_auth'
+    | '/_forum'
     | '/_site'
+    | '/_auth/prisijungimas'
+    | '/_auth/registracija'
+    | '/_forum/forumas'
     | '/_site/kontaktai'
     | '/_site/nuotraukos'
     | '/_site/'
@@ -108,18 +158,55 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  AuthRoute: typeof AuthRouteWithChildren
+  ForumRoute: typeof ForumRouteWithChildren
   SiteRoute: typeof SiteRouteWithChildren
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/_auth': {
+      id: '/_auth'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_forum': {
+      id: '/_forum'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof ForumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_site': {
       id: '/_site'
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof SiteRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_auth/prisijungimas': {
+      id: '/_auth/prisijungimas'
+      path: '/prisijungimas'
+      fullPath: '/prisijungimas'
+      preLoaderRoute: typeof AuthPrisijungimasRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/registracija': {
+      id: '/_auth/registracija'
+      path: '/registracija'
+      fullPath: '/registracija'
+      preLoaderRoute: typeof AuthRegistracijaRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_forum/forumas': {
+      id: '/_forum/forumas'
+      path: '/forumas'
+      fullPath: '/forumas'
+      preLoaderRoute: typeof ForumForumasRouteImport
+      parentRoute: typeof ForumRoute
     }
     '/_site/': {
       id: '/_site/'
@@ -166,6 +253,28 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthRouteChildren {
+  AuthPrisijungimasRoute: typeof AuthPrisijungimasRoute
+  AuthRegistracijaRoute: typeof AuthRegistracijaRoute
+}
+
+const AuthRouteChildren: AuthRouteChildren = {
+  AuthPrisijungimasRoute: AuthPrisijungimasRoute,
+  AuthRegistracijaRoute: AuthRegistracijaRoute,
+}
+
+const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
+
+interface ForumRouteChildren {
+  ForumForumasRoute: typeof ForumForumasRoute
+}
+
+const ForumRouteChildren: ForumRouteChildren = {
+  ForumForumasRoute: ForumForumasRoute,
+}
+
+const ForumRouteWithChildren = ForumRoute._addFileChildren(ForumRouteChildren)
+
 interface SiteRouteChildren {
   SiteKontaktaiRoute: typeof SiteKontaktaiRoute
   SiteNuotraukosRoute: typeof SiteNuotraukosRoute
@@ -185,6 +294,8 @@ const SiteRouteChildren: SiteRouteChildren = {
 const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
+  AuthRoute: AuthRouteWithChildren,
+  ForumRoute: ForumRouteWithChildren,
   SiteRoute: SiteRouteWithChildren,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
