@@ -8,7 +8,7 @@ export const Route = createFileRoute("/_site")({
 
 function RouteComponent() {
   return (
-    <div>
+    <div className="flex min-h-screen flex-col">
       <Navbar />
       <Outlet />
       <Footer />

@@ -36,7 +36,7 @@ function RouteComponent() {
                   variant="outline"
                   className="w-full sm:w-auto"
                   nativeButton={false}
-                  render={<Link to="/" />}
+                  render={<Link to="/kontaktai" />}
                 >
                   Mūsų kontaktai
                 </Button>
@@ -110,7 +110,11 @@ function RouteComponent() {
               </p>
             </div>
             <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
-              <Button size="lg" nativeButton={false} render={<Link to="/" />}>
+              <Button
+                size="lg"
+                nativeButton={false}
+                render={<Link to="/kontaktai" />}
+              >
                 Mūsų kontaktai
               </Button>
             </div>
