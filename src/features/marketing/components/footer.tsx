@@ -4,7 +4,7 @@ import type { MenuItem } from "./nav"
 
 export function Footer() {
   return (
-    <section className="w-full pb-6 md:pb-8 md:pb-16">
+    <section className="w-full pb-6 sm:pb-8 md:pb-16">
       <div className="container mx-auto px-8">
         <footer className="flex items-center justify-between gap-6">
           <span className="text-muted-foreground text-sm font-medium">

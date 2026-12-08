@@ -53,7 +53,7 @@ function RouteComponent() {
   const formRef = React.useRef<ContactFormHandle>(null)
 
   return (
-    <section className="flex-1 py-12 md:py-16 md:py-32">
+    <section className="flex-1 py-12 sm:py-16 md:py-32">
       <div className="container mx-auto px-8">
         <div className="mx-auto max-w-4xl">
           <div className="flex flex-col gap-5 pb-12">

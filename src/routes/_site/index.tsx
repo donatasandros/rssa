@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_site/")({
 function RouteComponent() {
   return (
     <React.Fragment>
-      <section className="py-12 md:py-16 md:py-32">
+      <section className="py-12 sm:py-16 md:py-32">
         <div className="container mx-auto px-8">
           <div className="flex flex-col gap-5">
             <div className="flex flex-col gap-5 pb-12">
