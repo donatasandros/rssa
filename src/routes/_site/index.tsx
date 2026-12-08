@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_site/")({
 function RouteComponent() {
   return (
     <React.Fragment>
-      <section className="py-16 sm:py-24 md:py-32">
+      <section className="py-12 md:py-16 md:py-32">
         <div className="container mx-auto px-8">
           <div className="flex flex-col gap-5">
             <div className="flex flex-col gap-5 pb-12">
@@ -25,6 +25,7 @@ function RouteComponent() {
                 <Button
                   size="lg"
                   className="w-full sm:w-auto"
+                  nativeButton={false}
                   render={<a href="#varzybos" />}
                 >
                   Varžybų sąrašas
@@ -34,6 +35,7 @@ function RouteComponent() {
                   size="lg"
                   variant="outline"
                   className="w-full sm:w-auto"
+                  nativeButton={false}
                   render={<Link to="/" />}
                 >
                   Mūsų kontaktai
@@ -50,9 +52,9 @@ function RouteComponent() {
       </section>
       <section>
         <div className="container mx-auto px-8">
-          <div className="flex flex-col items-center gap-6 max-w-3xl text-center mx-auto">
+          <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
             <h2 className="text-3xl font-semibold lg:text-5xl">Apie mus</h2>
-            <p className="text-muted-foreground lg:text-lg text-balance">
+            <p className="text-muted-foreground text-balance lg:text-lg">
               Respublikinė sportinio šaudymo asociacija (RSŠA) buvo įkurta 7
               fizinių asmenų 2011 metais. Šios asociacijos tikslas yra suvienyti
               šaudymo mėgėjus. Asociacijos steigėjai yra vedami didelio noro ir
@@ -91,6 +93,27 @@ function RouteComponent() {
               alt="Nuotrauka iš varžybų"
               className="w-full rounded-lg"
             />
+          </div>
+        </div>
+      </section>
+      <section className="py-12 md:py-16 md:py-32">
+        <div className="container mx-auto px-8">
+          <div className="bg-accent flex w-full flex-col gap-5 overflow-hidden rounded-lg p-8 lg:flex-row lg:items-center lg:gap-16 lg:p-12">
+            <div className="flex flex-1 flex-col gap-3 md:gap-4 lg:gap-6">
+              <h2 className="text-2xl font-semibold tracking-tight md:text-4xl">
+                Susiekite su mumis
+              </h2>
+              <p className="text-muted-foreground max-w-xl lg:text-lg">
+                Jei svetainėje neradote jus dominančios informacijos,
+                susisiekite su mumis ir mes pasistengsime kuo skubiau jums
+                atsakyti.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+              <Button size="lg" nativeButton={false} render={<Link to="/" />}>
+                Mūsų kontaktai
+              </Button>
+            </div>
           </div>
         </div>
       </section>

@@ -92,7 +92,7 @@ export function Navbar() {
 
 function renderMenuItem(item: MenuItem) {
   return (
-    <NavigationMenuItem>
+    <NavigationMenuItem key={item.title}>
       <NavigationMenuLink
         render={<Link to={item.url} />}
         className={navigationMenuTriggerStyle()}
@@ -105,7 +105,7 @@ function renderMenuItem(item: MenuItem) {
 
 function renderMobileMenuItem(item: MenuItem) {
   return (
-    <Link to={item.url} className="text-md font-semibold">
+    <Link to={item.url} className="text-md font-semibold" key={item.title}>
       {item.title}
     </Link>
   )
