@@ -21,6 +21,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@t3-oss/env-core": "^0.13.11",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-devtools": "0.10.15",
     "@tanstack/react-router": "1.171.0",
