@@ -96,7 +96,7 @@ export const ContactForm = React.forwardRef<
                       onChange={(e) => field.handleChange(e.target.value)}
                       aria-invalid={isInvalid}
                       placeholder="Jonas"
-                      autoComplete="off"
+                      autoComplete="name"
                     />
                     {isInvalid && (
                       <FieldError errors={field.state.meta.errors} />
@@ -122,7 +122,7 @@ export const ContactForm = React.forwardRef<
                       onChange={(e) => field.handleChange(e.target.value)}
                       aria-invalid={isInvalid}
                       placeholder="Jonaitis"
-                      autoComplete="off"
+                      autoComplete="family-name"
                     />
                     {isInvalid && (
                       <FieldError errors={field.state.meta.errors} />
@@ -142,14 +142,15 @@ export const ContactForm = React.forwardRef<
                 <Field data-invalid={isInvalid}>
                   <FieldLabel htmlFor={field.name}>El. paštas</FieldLabel>
                   <Input
+                    type="email"
                     id={field.name}
                     name={field.name}
                     value={field.state.value}
                     onBlur={field.handleBlur}
                     onChange={(e) => field.handleChange(e.target.value)}
                     aria-invalid={isInvalid}
-                    placeholder="jonaitis@pastas.lt"
-                    autoComplete="off"
+                    placeholder="jonas@pastas.lt"
+                    autoComplete="email"
                   />
                   {isInvalid && <FieldError errors={field.state.meta.errors} />}
                 </Field>
