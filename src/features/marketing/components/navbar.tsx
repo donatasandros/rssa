@@ -12,9 +12,9 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "#/components/ui/sheet.tsx"
+} from "#/components/ui/sheet"
 import { MenuIcon } from "lucide-react"
-import { Button } from "#/components/ui/button.tsx"
+import { Button } from "#/components/ui/button"
 
 type MenuItem = {
   title: string
