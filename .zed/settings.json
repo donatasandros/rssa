@@ -1,0 +1,108 @@
+{
+  "languages": {
+    "TypeScript": {
+      "format_on_save": "on",
+      "language_servers": [
+        "typescript-ls",
+        "eslint",
+        "discord_presence",
+        "!vtsls",
+        "!typescript-language-server"
+      ],
+      "formatter": "prettier",
+      "prettier": {
+        "allowed": true
+      },
+      "code_actions_on_format": {
+        "source.fixAll.eslint": true,
+        "source.fixAll.biome": false,
+        "source.organizeImports.biome": false
+      }
+    },
+    "TSX": {
+      "format_on_save": "on",
+      "language_servers": [
+        "typescript-ls",
+        "eslint",
+        "discord_presence",
+        "!vtsls",
+        "!typescript-language-server"
+      ],
+      "formatter": "prettier",
+      "prettier": {
+        "allowed": true
+      },
+      "code_actions_on_format": {
+        "source.fixAll.eslint": true,
+        "source.fixAll.biome": false,
+        "source.organizeImports.biome": false
+      }
+    },
+    "JavaScript": {
+      "format_on_save": "on",
+      "language_servers": [
+        "typescript-ls",
+        "eslint",
+        "discord_presence",
+        "!vtsls",
+        "!typescript-language-server"
+      ],
+      "formatter": "prettier",
+      "prettier": {
+        "allowed": true
+      },
+      "code_actions_on_format": {
+        "source.fixAll.eslint": true,
+        "source.fixAll.biome": false,
+        "source.organizeImports.biome": false
+      }
+    },
+    "JSX": {
+      "format_on_save": "on",
+      "language_servers": [
+        "typescript-ls",
+        "eslint",
+        "discord_presence",
+        "!vtsls",
+        "!typescript-language-server"
+      ],
+      "formatter": "prettier",
+      "prettier": {
+        "allowed": true
+      },
+      "code_actions_on_format": {
+        "source.fixAll.eslint": true,
+        "source.fixAll.biome": false,
+        "source.organizeImports.biome": false
+      }
+    },
+    "CSS": {
+      "format_on_save": "on",
+      "language_servers": [
+        "...",
+        "tailwindcss-language-server",
+        "discord_presence"
+      ],
+      "formatter": "prettier",
+      "prettier": {
+        "allowed": true
+      }
+    },
+    "JSON": {
+      "format_on_save": "on",
+      "language_servers": ["...", "discord_presence"],
+      "formatter": "prettier",
+      "prettier": {
+        "allowed": true
+      }
+    },
+    "JSONC": {
+      "format_on_save": "on",
+      "language_servers": ["...", "discord_presence"],
+      "formatter": "prettier",
+      "prettier": {
+        "allowed": true
+      }
+    }
+  }
+}
