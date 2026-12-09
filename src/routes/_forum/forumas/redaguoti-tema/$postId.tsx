@@ -2,8 +2,15 @@ import { createFileRoute, notFound, redirect } from "@tanstack/react-router"
 import { PostForm } from "#/features/forum/components/post-form"
 import { getForumCategories, getPostForEdit } from "#/features/forum/server"
 import { getSession } from "#/features/auth/server"
+import { seoMeta } from "#/lib/seo"
 
 export const Route = createFileRoute("/_forum/forumas/redaguoti-tema/$postId")({
+  head: () =>
+    seoMeta({
+      title: "Redaguoti temą",
+      description: "Redaguokite RSŠA forumo temą.",
+      noIndex: true,
+    }),
   beforeLoad: async () => {
     const session = await getSession()
     if (!session) {

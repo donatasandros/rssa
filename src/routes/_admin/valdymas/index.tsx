@@ -3,9 +3,16 @@ import { PageHeader } from "#/features/admin/components/page-header"
 import { StatCard } from "#/features/admin/components/stat-card"
 import { getAdminDashboard } from "#/features/admin/server"
 import { relativeDate } from "#/lib/date"
+import { seoMeta } from "#/lib/seo"
 import { createFileRoute, Link } from "@tanstack/react-router"
 
 export const Route = createFileRoute("/_admin/valdymas/")({
+  head: () =>
+    seoMeta({
+      title: "Valdymas",
+      description: "RSŠA administravimo apžvalga.",
+      noIndex: true,
+    }),
   loader: () => getAdminDashboard(),
   component: RouteComponent,
 })

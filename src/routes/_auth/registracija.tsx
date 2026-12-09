@@ -9,10 +9,17 @@ import {
 } from "#/components/ui/card.tsx"
 import { Spinner } from "#/components/ui/spinner.tsx"
 import { RegisterForm } from "#/features/auth/components/register-form.tsx"
+import { seoMeta } from "#/lib/seo"
 import { createFileRoute, Link } from "@tanstack/react-router"
 import * as React from "react"
 
 export const Route = createFileRoute("/_auth/registracija")({
+  head: () =>
+    seoMeta({
+      title: "Registracija",
+      description: "Susikurkite RSŠA forumo paskyrą.",
+      noIndex: true,
+    }),
   component: RouteComponent,
 })
 

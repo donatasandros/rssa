@@ -1,9 +1,11 @@
 import { Button } from "#/components/ui/button"
+import { seoMeta } from "#/lib/seo"
 import { createFileRoute, Link } from "@tanstack/react-router"
 import { ArrowRightIcon } from "lucide-react"
 import * as React from "react"
 
 export const Route = createFileRoute("/_site/")({
+  head: () => seoMeta(),
   component: RouteComponent,
 })
 

@@ -1,6 +1,13 @@
+import { seoMeta } from "#/lib/seo"
 import { createFileRoute } from "@tanstack/react-router"
 
 export const Route = createFileRoute("/_site/taisykles/benchrest25")({
+  head: () =>
+    seoMeta({
+      title: "Benchrest 25 taisyklės",
+      description:
+        "Benchrest 25 varžybų taisyklės: kategorijos, ginklo reikalavimai ir šaudymo sąlygos.",
+    }),
   component: RouteComponent,
 })
 

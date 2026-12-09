@@ -1,9 +1,16 @@
 import { Button } from "#/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader } from "#/components/ui/card"
+import { seoMeta } from "#/lib/seo"
 import { createFileRoute, Link } from "@tanstack/react-router"
 import { ArrowRightIcon } from "lucide-react"
 
 export const Route = createFileRoute("/_site/taisykles/")({
+  head: () =>
+    seoMeta({
+      title: "Taisyklės",
+      description:
+        "Susipažinkite su Respublikinės sportinio šaudymo asociacijos rengiamų varžybų taisyklėmis.",
+    }),
   component: RouteComponent,
 })
 

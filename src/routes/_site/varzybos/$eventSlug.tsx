@@ -3,6 +3,7 @@ import { Badge } from "#/components/ui/badge"
 import { getEventBySlug } from "#/features/admin/events"
 import { EventRegistrationDialog } from "#/features/events/components/event-registration-dialog"
 import { formatEventDate } from "#/lib/date"
+import { seoMeta } from "#/lib/seo"
 
 export const Route = createFileRoute("/_site/varzybos/$eventSlug")({
   loader: async ({ params }) => {
@@ -16,6 +17,14 @@ export const Route = createFileRoute("/_site/varzybos/$eventSlug")({
 
     return event
   },
+  head: ({ loaderData }) =>
+    seoMeta({
+      title: loaderData?.title ?? "Varžybos",
+      description: loaderData
+        ? `${loaderData.title} – ${formatEventDate(loaderData.date)} Respublikinės sportinio šaudymo asociacijos varžybos.`
+        : "Respublikinės sportinio šaudymo asociacijos varžybos.",
+      type: "article",
+    }),
   component: RouteComponent,
 })
 

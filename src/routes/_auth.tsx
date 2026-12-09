@@ -1,7 +1,9 @@
 import { getSession } from "#/features/auth/server"
+import { seoMeta } from "#/lib/seo"
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router"
 
 export const Route = createFileRoute("/_auth")({
+  head: () => seoMeta({ noIndex: true }),
   beforeLoad: async () => {
     const session = await getSession()
 

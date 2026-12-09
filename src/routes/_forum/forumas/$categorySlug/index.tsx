@@ -1,5 +1,6 @@
 import { ForumListing } from "#/features/forum/components/forum-listing"
 import { getForumPosts } from "#/features/forum/server"
+import { seoMeta } from "#/lib/seo"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 
 export const Route = createFileRoute("/_forum/forumas/$categorySlug/")({
@@ -10,6 +11,12 @@ export const Route = createFileRoute("/_forum/forumas/$categorySlug/")({
     if (!data) throw notFound()
     return data
   },
+  head: ({ loaderData }) =>
+    seoMeta({
+      title: loaderData?.selectedCategory?.title ?? "Forumas",
+      description:
+        loaderData?.selectedCategory?.description ?? "RSŠA forumo kategorija.",
+    }),
   component: RouteComponent,
 })
 

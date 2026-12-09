@@ -12,6 +12,7 @@ import {
 import { PageHeader } from "#/features/admin/components/page-header"
 import { getEventParticipants } from "#/features/admin/participants"
 import { formatEventDate, relativeDate } from "#/lib/date"
+import { seoMeta } from "#/lib/seo"
 
 export const Route = createFileRoute("/_admin/valdymas/dalyviai/$eventId")({
   loader: async ({ params }) => {
@@ -25,6 +26,14 @@ export const Route = createFileRoute("/_admin/valdymas/dalyviai/$eventId")({
 
     return data
   },
+  head: ({ loaderData }) =>
+    seoMeta({
+      title: loaderData
+        ? `Dalyviai: ${loaderData.event.title}`
+        : "Varžybų dalyviai",
+      description: "RSŠA varžybų dalyvių sąrašas.",
+      noIndex: true,
+    }),
   component: RouteComponent,
 })
 

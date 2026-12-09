@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router"
 import { EventForm } from "#/features/admin/components/event-form"
 import { PageHeader } from "#/features/admin/components/page-header"
 import { getEventForEdit } from "#/features/admin/events"
+import { seoMeta } from "#/lib/seo"
 
 export const Route = createFileRoute(
   "/_admin/valdymas/redaguoti-varzybas/$eventId",
@@ -15,6 +16,14 @@ export const Route = createFileRoute(
 
     return event
   },
+  head: ({ loaderData }) =>
+    seoMeta({
+      title: loaderData
+        ? `Redaguoti: ${loaderData.title}`
+        : "Redaguoti varžybas",
+      description: "RSŠA varžybų redagavimas.",
+      noIndex: true,
+    }),
   component: RouteComponent,
 })
 

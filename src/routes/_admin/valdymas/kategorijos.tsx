@@ -8,8 +8,15 @@ import { PlusIcon } from "lucide-react"
 import * as React from "react"
 import { CategoryModal } from "#/features/admin/components/category-dialog.tsx"
 import { CategoryDeleteDialog } from "#/features/admin/components/category-delete-dialog.tsx"
+import { seoMeta } from "#/lib/seo"
 
 export const Route = createFileRoute("/_admin/valdymas/kategorijos")({
+  head: () =>
+    seoMeta({
+      title: "Kategorijos",
+      description: "RSŠA forumo kategorijų administravimas.",
+      noIndex: true,
+    }),
   loader: () => getAdminCategories(),
   component: CategoriesPage,
 })

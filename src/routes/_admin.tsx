@@ -1,5 +1,6 @@
 import { Navbar } from "#/features/admin/components/navbar"
 import { getSession } from "#/features/auth/server"
+import { seoMeta } from "#/lib/seo"
 import {
   createFileRoute,
   notFound,
@@ -8,6 +9,7 @@ import {
 } from "@tanstack/react-router"
 
 export const Route = createFileRoute("/_admin")({
+  head: () => seoMeta({ noIndex: true }),
   beforeLoad: async () => {
     const session = await getSession()
 

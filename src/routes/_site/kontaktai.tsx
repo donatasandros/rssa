@@ -12,6 +12,7 @@ import { ContactForm } from "#/features/contacts/components/contact-form"
 import type { ContactFormHandle } from "#/features/contacts/components/contact-form"
 import { Field } from "#/components/ui/field"
 import { Button } from "#/components/ui/button"
+import { seoMeta } from "#/lib/seo"
 import React from "react"
 import { Spinner } from "#/components/ui/spinner"
 
@@ -44,6 +45,12 @@ const options = [
 ]
 
 export const Route = createFileRoute("/_site/kontaktai")({
+  head: () =>
+    seoMeta({
+      title: "Kontaktai",
+      description:
+        "Susisiekite su Respublikine sportinio šaudymo asociacija el. paštu, telefonu arba per svetainės formą.",
+    }),
   component: RouteComponent,
 })
 

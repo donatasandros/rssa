@@ -37,8 +37,15 @@ import {
 } from "#/components/ui/table"
 import { toast } from "#/components/ui/toast"
 import { relativeDate } from "#/lib/date"
+import { seoMeta } from "#/lib/seo"
 
 export const Route = createFileRoute("/_admin/valdymas/kontaktai")({
+  head: () =>
+    seoMeta({
+      title: "Kontaktai",
+      description: "RSŠA kontaktų pranešimų administravimas.",
+      noIndex: true,
+    }),
   loader: () => getAdminContacts(),
   component: RouteComponent,
 })
@@ -129,7 +136,6 @@ function RouteComponent() {
           ) : undefined
         }
       />
-
       <div className="overflow-hidden rounded-lg border">
         <Table>
           <TableHeader className="bg-muted">
@@ -200,7 +206,6 @@ function RouteComponent() {
           </TableBody>
         </Table>
       </div>
-
       <Dialog
         open={selected !== null}
         onOpenChange={(open) => {
@@ -219,9 +224,7 @@ function RouteComponent() {
               {selected ? ` · ${relativeDate(selected.createdAt)}` : ""}
             </DialogDescription>
           </DialogHeader>
-
           <p className="text-sm whitespace-pre-wrap">{selected?.message}</p>
-
           <DialogFooter>
             <Button
               variant="ghost"

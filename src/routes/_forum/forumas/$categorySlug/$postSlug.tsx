@@ -10,6 +10,7 @@ import { BookmarkButton } from "#/features/forum/components/bookmark-button"
 import { DeletePostButton } from "#/features/forum/components/delete-post-button"
 import { getForumPost, getPostComments } from "#/features/forum/server"
 import { relativeDate } from "#/lib/date"
+import { seoMeta } from "#/lib/seo"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -36,6 +37,14 @@ export const Route = createFileRoute("/_forum/forumas/$categorySlug/$postSlug")(
 
       return { post, comments }
     },
+    head: ({ loaderData }) =>
+      seoMeta({
+        title: loaderData?.post.title ?? "Forumo tema",
+        description: loaderData
+          ? `${loaderData.post.title} – RSŠA forumo tema kategorijoje „${loaderData.post.category.title}“.`
+          : "RSŠA forumo tema.",
+        type: "article",
+      }),
     component: RouteComponent,
   },
 )

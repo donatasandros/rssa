@@ -7,8 +7,15 @@ import { EventDeleteDialog } from "#/features/admin/components/event-delete-dial
 import { EventsList } from "#/features/admin/components/events-list"
 import { getAdminEvents } from "#/features/admin/events"
 import type { AdminEvent } from "#/features/admin/events"
+import { seoMeta } from "#/lib/seo"
 
 export const Route = createFileRoute("/_admin/valdymas/varzybos")({
+  head: () =>
+    seoMeta({
+      title: "Varžybos",
+      description: "RSŠA varžybų administravimas.",
+      noIndex: true,
+    }),
   loader: () => getAdminEvents(),
   component: RouteComponent,
 })

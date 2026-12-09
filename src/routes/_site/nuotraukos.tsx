@@ -1,7 +1,14 @@
 import { getGalleryImages } from "#/features/gallery/server"
+import { seoMeta } from "#/lib/seo"
 import { createFileRoute } from "@tanstack/react-router"
 
 export const Route = createFileRoute("/_site/nuotraukos")({
+  head: () =>
+    seoMeta({
+      title: "Nuotraukos",
+      description:
+        "Respublikinės sportinio šaudymo asociacijos rengtų varžybų nuotraukų galerija.",
+    }),
   loader: () => getGalleryImages(),
   component: RouteComponent,
 })
