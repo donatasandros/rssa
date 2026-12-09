@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start"
-import { asc, count, eq } from "drizzle-orm"
+import { count, desc, eq } from "drizzle-orm"
 import * as z from "zod"
 import { db } from "#/lib/db"
 import { event, participant } from "#/lib/db/schema/event"
@@ -44,7 +44,7 @@ export const getAdminEvents = createServerFn({ method: "GET" }).handler(
       .from(event)
       .leftJoin(participant, eq(participant.eventId, event.id))
       .groupBy(event.id)
-      .orderBy(asc(event.date))
+      .orderBy(desc(event.date))
 
     return rows.map((row) => ({
       ...row,
