@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as AdminRouteImport } from './routes/_admin'
 import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as ForumRouteImport } from './routes/_forum'
 import { Route as SiteRouteImport } from './routes/_site'
@@ -17,6 +18,7 @@ import { Route as AuthRegistracijaRouteImport } from './routes/_auth/registracij
 import { Route as SiteIndexRouteImport } from './routes/_site/index'
 import { Route as SiteKontaktaiRouteImport } from './routes/_site/kontaktai'
 import { Route as SiteNuotraukosRouteImport } from './routes/_site/nuotraukos'
+import { Route as AdminValdymasIndexRouteImport } from './routes/_admin/valdymas/index'
 import { Route as ForumForumasIndexRouteImport } from './routes/_forum/forumas/index'
 import { Route as ForumForumasIssaugotosRouteImport } from './routes/_forum/forumas/issaugotos'
 import { Route as ForumForumasKurtiTemaRouteImport } from './routes/_forum/forumas/kurti-tema'
@@ -27,6 +29,10 @@ import { Route as ForumForumasCategorySlugIndexRouteImport } from './routes/_for
 import { Route as ForumForumasCategorySlugPostSlugRouteImport } from './routes/_forum/forumas/$categorySlug/$postSlug'
 import { Route as ForumForumasRedaguotiTemaPostIdRouteImport } from './routes/_forum/forumas/redaguoti-tema/$postId'
 
+const AdminRoute = AdminRouteImport.update({
+  id: '/_admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/_auth',
   getParentRoute: () => rootRouteImport,
@@ -63,6 +69,11 @@ const SiteNuotraukosRoute = SiteNuotraukosRouteImport.update({
   id: '/nuotraukos',
   path: '/nuotraukos',
   getParentRoute: () => SiteRoute,
+} as any)
+const AdminValdymasIndexRoute = AdminValdymasIndexRouteImport.update({
+  id: '/valdymas/',
+  path: '/valdymas/',
+  getParentRoute: () => AdminRoute,
 } as any)
 const ForumForumasIndexRoute = ForumForumasIndexRouteImport.update({
   id: '/forumas/',
@@ -124,6 +135,7 @@ export interface FileRoutesByFullPath {
   '/forumas/kurti-tema': typeof ForumForumasKurtiTemaRoute
   '/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/valdymas/': typeof AdminValdymasIndexRoute
   '/forumas/': typeof ForumForumasIndexRoute
   '/taisykles/': typeof SiteTaisyklesIndexRoute
   '/forumas/$categorySlug/$postSlug': typeof ForumForumasCategorySlugPostSlugRoute
@@ -140,6 +152,7 @@ export interface FileRoutesByTo {
   '/forumas/kurti-tema': typeof ForumForumasKurtiTemaRoute
   '/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/valdymas': typeof AdminValdymasIndexRoute
   '/forumas': typeof ForumForumasIndexRoute
   '/taisykles': typeof SiteTaisyklesIndexRoute
   '/forumas/$categorySlug/$postSlug': typeof ForumForumasCategorySlugPostSlugRoute
@@ -148,6 +161,7 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/_admin': typeof AdminRouteWithChildren
   '/_auth': typeof AuthRouteWithChildren
   '/_forum': typeof ForumRouteWithChildren
   '/_site': typeof SiteRouteWithChildren
@@ -160,6 +174,7 @@ export interface FileRoutesById {
   '/_forum/forumas/kurti-tema': typeof ForumForumasKurtiTemaRoute
   '/_site/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/_admin/valdymas/': typeof AdminValdymasIndexRoute
   '/_forum/forumas/': typeof ForumForumasIndexRoute
   '/_site/taisykles/': typeof SiteTaisyklesIndexRoute
   '/_forum/forumas/$categorySlug/$postSlug': typeof ForumForumasCategorySlugPostSlugRoute
@@ -178,6 +193,7 @@ export interface FileRouteTypes {
     | '/forumas/kurti-tema'
     | '/taisykles/benchrest25'
     | '/api/auth/$'
+    | '/valdymas/'
     | '/forumas/'
     | '/taisykles/'
     | '/forumas/$categorySlug/$postSlug'
@@ -194,6 +210,7 @@ export interface FileRouteTypes {
     | '/forumas/kurti-tema'
     | '/taisykles/benchrest25'
     | '/api/auth/$'
+    | '/valdymas'
     | '/forumas'
     | '/taisykles'
     | '/forumas/$categorySlug/$postSlug'
@@ -201,6 +218,7 @@ export interface FileRouteTypes {
     | '/forumas/$categorySlug'
   id:
     | '__root__'
+    | '/_admin'
     | '/_auth'
     | '/_forum'
     | '/_site'
@@ -213,6 +231,7 @@ export interface FileRouteTypes {
     | '/_forum/forumas/kurti-tema'
     | '/_site/taisykles/benchrest25'
     | '/api/auth/$'
+    | '/_admin/valdymas/'
     | '/_forum/forumas/'
     | '/_site/taisykles/'
     | '/_forum/forumas/$categorySlug/$postSlug'
@@ -221,6 +240,7 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  AdminRoute: typeof AdminRouteWithChildren
   AuthRoute: typeof AuthRouteWithChildren
   ForumRoute: typeof ForumRouteWithChildren
   SiteRoute: typeof SiteRouteWithChildren
@@ -229,6 +249,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/_admin': {
+      id: '/_admin'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_auth': {
       id: '/_auth'
       path: ''
@@ -284,6 +311,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/nuotraukos'
       preLoaderRoute: typeof SiteNuotraukosRouteImport
       parentRoute: typeof SiteRoute
+    }
+    '/_admin/valdymas/': {
+      id: '/_admin/valdymas/'
+      path: '/valdymas'
+      fullPath: '/valdymas/'
+      preLoaderRoute: typeof AdminValdymasIndexRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/_forum/forumas/': {
       id: '/_forum/forumas/'
@@ -351,6 +385,16 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminRouteChildren {
+  AdminValdymasIndexRoute: typeof AdminValdymasIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminValdymasIndexRoute: AdminValdymasIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 interface AuthRouteChildren {
   AuthPrisijungimasRoute: typeof AuthPrisijungimasRoute
   AuthRegistracijaRoute: typeof AuthRegistracijaRoute
@@ -402,6 +446,7 @@ const SiteRouteChildren: SiteRouteChildren = {
 const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
+  AdminRoute: AdminRouteWithChildren,
   AuthRoute: AuthRouteWithChildren,
   ForumRoute: ForumRouteWithChildren,
   SiteRoute: SiteRouteWithChildren,

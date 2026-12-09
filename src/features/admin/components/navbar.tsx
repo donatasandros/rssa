@@ -1,0 +1,121 @@
+import { Link } from "@tanstack/react-router"
+import {
+  NavigationMenu,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  navigationMenuTriggerStyle,
+} from "#/components/ui/navigation-menu"
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "#/components/ui/sheet"
+import { MenuIcon } from "lucide-react"
+import { Button } from "#/components/ui/button"
+import { AuthButtons } from "#/components/shared/auth-buttons"
+
+export type MenuItem = {
+  title: string
+  url: string
+}
+
+export const menu: MenuItem[] = [
+  {
+    title: "Kategorijos",
+    url: "/valdymas/kategorijos",
+  },
+  {
+    title: "Varžybos",
+    url: "/valdymas/varzybos",
+  },
+  {
+    title: "Nuotraukos",
+    url: "/valdymas/nuotraukos",
+  },
+  {
+    title: "Kontaktai",
+    url: "/valdymas/kontaktai",
+  },
+]
+
+export function Navbar() {
+  return (
+    <section className="w-full py-4">
+      <div className="container mx-auto px-4 md:px-8">
+        <nav className="hidden items-center justify-between lg:flex">
+          <Link to="/valdymas" className="flex items-center gap-2">
+            <img src="/logo.svg" className="size-14" alt="RSŠA Logotipas" />
+            <span className="max-w-48 text-base font-bold tracking-tighter">
+              Respublikinė sportinio šaudymo asociacija
+            </span>
+          </Link>
+          <div className="flex items-center gap-4">
+            <NavigationMenu>
+              <NavigationMenuList>
+                {menu.map(renderMenuItem)}
+              </NavigationMenuList>
+            </NavigationMenu>
+            <AuthButtons />
+          </div>
+        </nav>
+        <div className="block lg:hidden">
+          <div className="flex items-center justify-between">
+            <Link to="/">
+              <img src="/logo.svg" className="size-14" alt="RSŠA Logotipas" />
+            </Link>
+            <div className="flex items-center gap-2">
+              <AuthButtons />
+              <Sheet>
+                <SheetTrigger render={<Button variant="outline" size="icon" />}>
+                  <MenuIcon />
+                </SheetTrigger>
+                <SheetContent>
+                  <SheetHeader>
+                    <SheetTitle>
+                      <Link to="/valdymas">
+                        <img
+                          src="/logo.svg"
+                          className="size-14"
+                          alt="RSŠA Logotipas"
+                        />
+                      </Link>
+                    </SheetTitle>
+                  </SheetHeader>
+                  <div className="flex flex-col gap-6 p-4 pt-0">
+                    <div className="flex w-full flex-col gap-4">
+                      {menu.map(renderMobileMenuItem)}
+                    </div>
+                  </div>
+                </SheetContent>
+              </Sheet>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function renderMenuItem(item: MenuItem) {
+  return (
+    <NavigationMenuItem key={item.url}>
+      <NavigationMenuLink
+        render={<Link to={item.url} />}
+        className={navigationMenuTriggerStyle()}
+      >
+        {item.title}
+      </NavigationMenuLink>
+    </NavigationMenuItem>
+  )
+}
+
+function renderMobileMenuItem(item: MenuItem) {
+  return (
+    <Link to={item.url} className="text-md font-semibold" key={item.url}>
+      {item.title}
+    </Link>
+  )
+}

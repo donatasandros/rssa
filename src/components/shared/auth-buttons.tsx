@@ -80,10 +80,12 @@ export function AuthButtons() {
             <UserIcon />
             Mano profilis
           </DropdownMenuItem>
-          <DropdownMenuItem render={<Link to="/" />}>
-            <SettingsIcon />
-            Valdymas
-          </DropdownMenuItem>
+          {session.user.role === "ADMIN" && (
+            <DropdownMenuItem render={<Link to="/valdymas" />}>
+              <SettingsIcon />
+              Valdymas
+            </DropdownMenuItem>
+          )}
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
