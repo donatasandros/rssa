@@ -20,7 +20,12 @@ export function ForumListing({ posts, selectedCategory }: ForumListingProps) {
             {selectedCategory?.description ?? "Pagrindinis forumas"}
           </p>
         </div>
-        <Button size="lg" render={<Link to="/forumas" />} className="w-fit">
+        <Button
+          size="lg"
+          nativeButton={false}
+          render={<Link to="/forumas" />}
+          className="w-fit"
+        >
           Kurti temą
         </Button>
       </div>
