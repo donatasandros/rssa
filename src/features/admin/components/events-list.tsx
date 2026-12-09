@@ -55,7 +55,15 @@ export function EventsList({ events, onDelete }: EventsListProps) {
                   ))}
                 </div>
               </TableCell>
-              <TableCell>{event.participantCount}</TableCell>
+              <TableCell>
+                <Link
+                  to="/valdymas/dalyviai/$eventId"
+                  params={{ eventId: event.id }}
+                  className="underline underline-offset-4"
+                >
+                  {event.participantCount}
+                </Link>
+              </TableCell>
               <TableCell>
                 <div className="flex justify-end gap-1">
                   <Button

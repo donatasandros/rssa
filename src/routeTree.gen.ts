@@ -29,6 +29,7 @@ import { Route as SiteTaisyklesIndexRouteImport } from './routes/_site/taisykles
 import { Route as SiteTaisyklesBenchrest25RouteImport } from './routes/_site/taisykles/benchrest25'
 import { Route as SiteVarzybosEventSlugRouteImport } from './routes/_site/varzybos/$eventSlug'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as AdminValdymasDalyviaiEventIdRouteImport } from './routes/_admin/valdymas/dalyviai/$eventId'
 import { Route as AdminValdymasRedaguotiVarzybasEventIdRouteImport } from './routes/_admin/valdymas/redaguoti-varzybas/$eventId'
 import { Route as ForumForumasCategorySlugIndexRouteImport } from './routes/_forum/forumas/$categorySlug/index'
 import { Route as ForumForumasCategorySlugPostSlugRouteImport } from './routes/_forum/forumas/$categorySlug/$postSlug'
@@ -133,6 +134,12 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminValdymasDalyviaiEventIdRoute =
+  AdminValdymasDalyviaiEventIdRouteImport.update({
+    id: '/valdymas/dalyviai/$eventId',
+    path: '/valdymas/dalyviai/$eventId',
+    getParentRoute: () => AdminRoute,
+  } as any)
 const AdminValdymasRedaguotiVarzybasEventIdRoute =
   AdminValdymasRedaguotiVarzybasEventIdRouteImport.update({
     id: '/valdymas/redaguoti-varzybas/$eventId',
@@ -175,6 +182,7 @@ export interface FileRoutesByFullPath {
   '/valdymas/': typeof AdminValdymasIndexRoute
   '/forumas/': typeof ForumForumasIndexRoute
   '/taisykles/': typeof SiteTaisyklesIndexRoute
+  '/valdymas/dalyviai/$eventId': typeof AdminValdymasDalyviaiEventIdRoute
   '/valdymas/redaguoti-varzybas/$eventId': typeof AdminValdymasRedaguotiVarzybasEventIdRoute
   '/forumas/$categorySlug/$postSlug': typeof ForumForumasCategorySlugPostSlugRoute
   '/forumas/redaguoti-tema/$postId': typeof ForumForumasRedaguotiTemaPostIdRoute
@@ -197,6 +205,7 @@ export interface FileRoutesByTo {
   '/valdymas': typeof AdminValdymasIndexRoute
   '/forumas': typeof ForumForumasIndexRoute
   '/taisykles': typeof SiteTaisyklesIndexRoute
+  '/valdymas/dalyviai/$eventId': typeof AdminValdymasDalyviaiEventIdRoute
   '/valdymas/redaguoti-varzybas/$eventId': typeof AdminValdymasRedaguotiVarzybasEventIdRoute
   '/forumas/$categorySlug/$postSlug': typeof ForumForumasCategorySlugPostSlugRoute
   '/forumas/redaguoti-tema/$postId': typeof ForumForumasRedaguotiTemaPostIdRoute
@@ -224,6 +233,7 @@ export interface FileRoutesById {
   '/_admin/valdymas/': typeof AdminValdymasIndexRoute
   '/_forum/forumas/': typeof ForumForumasIndexRoute
   '/_site/taisykles/': typeof SiteTaisyklesIndexRoute
+  '/_admin/valdymas/dalyviai/$eventId': typeof AdminValdymasDalyviaiEventIdRoute
   '/_admin/valdymas/redaguoti-varzybas/$eventId': typeof AdminValdymasRedaguotiVarzybasEventIdRoute
   '/_forum/forumas/$categorySlug/$postSlug': typeof ForumForumasCategorySlugPostSlugRoute
   '/_forum/forumas/redaguoti-tema/$postId': typeof ForumForumasRedaguotiTemaPostIdRoute
@@ -248,6 +258,7 @@ export interface FileRouteTypes {
     | '/valdymas/'
     | '/forumas/'
     | '/taisykles/'
+    | '/valdymas/dalyviai/$eventId'
     | '/valdymas/redaguoti-varzybas/$eventId'
     | '/forumas/$categorySlug/$postSlug'
     | '/forumas/redaguoti-tema/$postId'
@@ -270,6 +281,7 @@ export interface FileRouteTypes {
     | '/valdymas'
     | '/forumas'
     | '/taisykles'
+    | '/valdymas/dalyviai/$eventId'
     | '/valdymas/redaguoti-varzybas/$eventId'
     | '/forumas/$categorySlug/$postSlug'
     | '/forumas/redaguoti-tema/$postId'
@@ -296,6 +308,7 @@ export interface FileRouteTypes {
     | '/_admin/valdymas/'
     | '/_forum/forumas/'
     | '/_site/taisykles/'
+    | '/_admin/valdymas/dalyviai/$eventId'
     | '/_admin/valdymas/redaguoti-varzybas/$eventId'
     | '/_forum/forumas/$categorySlug/$postSlug'
     | '/_forum/forumas/redaguoti-tema/$postId'
@@ -452,6 +465,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_admin/valdymas/dalyviai/$eventId': {
+      id: '/_admin/valdymas/dalyviai/$eventId'
+      path: '/valdymas/dalyviai/$eventId'
+      fullPath: '/valdymas/dalyviai/$eventId'
+      preLoaderRoute: typeof AdminValdymasDalyviaiEventIdRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/_admin/valdymas/redaguoti-varzybas/$eventId': {
       id: '/_admin/valdymas/redaguoti-varzybas/$eventId'
       path: '/valdymas/redaguoti-varzybas/$eventId'
@@ -488,6 +508,7 @@ interface AdminRouteChildren {
   AdminValdymasPridetiVarzybasRoute: typeof AdminValdymasPridetiVarzybasRoute
   AdminValdymasVarzybosRoute: typeof AdminValdymasVarzybosRoute
   AdminValdymasIndexRoute: typeof AdminValdymasIndexRoute
+  AdminValdymasDalyviaiEventIdRoute: typeof AdminValdymasDalyviaiEventIdRoute
   AdminValdymasRedaguotiVarzybasEventIdRoute: typeof AdminValdymasRedaguotiVarzybasEventIdRoute
 }
 
@@ -496,6 +517,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminValdymasPridetiVarzybasRoute: AdminValdymasPridetiVarzybasRoute,
   AdminValdymasVarzybosRoute: AdminValdymasVarzybosRoute,
   AdminValdymasIndexRoute: AdminValdymasIndexRoute,
+  AdminValdymasDalyviaiEventIdRoute: AdminValdymasDalyviaiEventIdRoute,
   AdminValdymasRedaguotiVarzybasEventIdRoute:
     AdminValdymasRedaguotiVarzybasEventIdRoute,
 }

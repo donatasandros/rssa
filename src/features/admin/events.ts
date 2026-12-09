@@ -175,5 +175,63 @@ export const getEventBySlug = createServerFn({ method: "GET" })
       ...row,
       content: sanitizeRichText(row.content),
       participantCount: Number(row.participantCount),
+      registrationOpen: vilniusDateKey(new Date()) <= vilniusDateKey(row.date),
     }
+  })
+
+function vilniusDateKey(value: Date | string) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Vilnius",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date(value))
+}
+
+const registrationSchema = z.object({
+  eventId: z.string(),
+  forename: z
+    .string()
+    .trim()
+    .min(2, "Įveskite vardą")
+    .max(100, "Vardas per ilgas"),
+  surname: z
+    .string()
+    .trim()
+    .min(2, "Įveskite pavardę")
+    .max(100, "Pavardė per ilga"),
+  gun: z.string().trim().min(1, "Įveskite ginklą").max(191, "Per ilgas"),
+  optics: z.string().trim().min(1, "Įveskite optiką").max(191, "Per ilga"),
+  category: z.string().min(1, "Pasirinkite kategoriją"),
+})
+
+export const registerForEvent = createServerFn({ method: "POST" })
+  .validator(registrationSchema)
+  .handler(async ({ data }) => {
+    const eventRow = await db.query.event.findFirst({
+      where: eq(event.id, data.eventId),
+    })
+
+    if (!eventRow) {
+      throw new Error("Varžybos nerastos")
+    }
+
+    if (vilniusDateKey(new Date()) > vilniusDateKey(eventRow.date)) {
+      throw new Error("Registracija į šias varžybas jau uždaryta")
+    }
+
+    if (!eventRow.categories.includes(data.category)) {
+      throw new Error("Pasirinkta kategorija negalima")
+    }
+
+    await db.insert(participant).values({
+      eventId: eventRow.id,
+      forename: data.forename,
+      surname: data.surname,
+      gun: data.gun,
+      optics: data.optics,
+      categories: [data.category],
+    })
+
+    return { ok: true }
   })
