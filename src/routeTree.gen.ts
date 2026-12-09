@@ -20,6 +20,7 @@ import { Route as SiteKontaktaiRouteImport } from './routes/_site/kontaktai'
 import { Route as SiteNuotraukosRouteImport } from './routes/_site/nuotraukos'
 import { Route as AdminValdymasIndexRouteImport } from './routes/_admin/valdymas/index'
 import { Route as AdminValdymasKategorijosRouteImport } from './routes/_admin/valdymas/kategorijos'
+import { Route as AdminValdymasKontaktaiRouteImport } from './routes/_admin/valdymas/kontaktai'
 import { Route as AdminValdymasPridetiVarzybasRouteImport } from './routes/_admin/valdymas/prideti-varzybas'
 import { Route as AdminValdymasVarzybosRouteImport } from './routes/_admin/valdymas/varzybos'
 import { Route as ForumForumasIndexRouteImport } from './routes/_forum/forumas/index'
@@ -87,6 +88,11 @@ const AdminValdymasKategorijosRoute =
     path: '/valdymas/kategorijos',
     getParentRoute: () => AdminRoute,
   } as any)
+const AdminValdymasKontaktaiRoute = AdminValdymasKontaktaiRouteImport.update({
+  id: '/valdymas/kontaktai',
+  path: '/valdymas/kontaktai',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminValdymasPridetiVarzybasRoute =
   AdminValdymasPridetiVarzybasRouteImport.update({
     id: '/valdymas/prideti-varzybas',
@@ -172,6 +178,7 @@ export interface FileRoutesByFullPath {
   '/kontaktai': typeof SiteKontaktaiRoute
   '/nuotraukos': typeof SiteNuotraukosRoute
   '/valdymas/kategorijos': typeof AdminValdymasKategorijosRoute
+  '/valdymas/kontaktai': typeof AdminValdymasKontaktaiRoute
   '/valdymas/prideti-varzybas': typeof AdminValdymasPridetiVarzybasRoute
   '/valdymas/varzybos': typeof AdminValdymasVarzybosRoute
   '/forumas/issaugotos': typeof ForumForumasIssaugotosRoute
@@ -195,6 +202,7 @@ export interface FileRoutesByTo {
   '/kontaktai': typeof SiteKontaktaiRoute
   '/nuotraukos': typeof SiteNuotraukosRoute
   '/valdymas/kategorijos': typeof AdminValdymasKategorijosRoute
+  '/valdymas/kontaktai': typeof AdminValdymasKontaktaiRoute
   '/valdymas/prideti-varzybas': typeof AdminValdymasPridetiVarzybasRoute
   '/valdymas/varzybos': typeof AdminValdymasVarzybosRoute
   '/forumas/issaugotos': typeof ForumForumasIssaugotosRoute
@@ -223,6 +231,7 @@ export interface FileRoutesById {
   '/_site/nuotraukos': typeof SiteNuotraukosRoute
   '/_site/': typeof SiteIndexRoute
   '/_admin/valdymas/kategorijos': typeof AdminValdymasKategorijosRoute
+  '/_admin/valdymas/kontaktai': typeof AdminValdymasKontaktaiRoute
   '/_admin/valdymas/prideti-varzybas': typeof AdminValdymasPridetiVarzybasRoute
   '/_admin/valdymas/varzybos': typeof AdminValdymasVarzybosRoute
   '/_forum/forumas/issaugotos': typeof ForumForumasIssaugotosRoute
@@ -248,6 +257,7 @@ export interface FileRouteTypes {
     | '/kontaktai'
     | '/nuotraukos'
     | '/valdymas/kategorijos'
+    | '/valdymas/kontaktai'
     | '/valdymas/prideti-varzybas'
     | '/valdymas/varzybos'
     | '/forumas/issaugotos'
@@ -271,6 +281,7 @@ export interface FileRouteTypes {
     | '/kontaktai'
     | '/nuotraukos'
     | '/valdymas/kategorijos'
+    | '/valdymas/kontaktai'
     | '/valdymas/prideti-varzybas'
     | '/valdymas/varzybos'
     | '/forumas/issaugotos'
@@ -298,6 +309,7 @@ export interface FileRouteTypes {
     | '/_site/nuotraukos'
     | '/_site/'
     | '/_admin/valdymas/kategorijos'
+    | '/_admin/valdymas/kontaktai'
     | '/_admin/valdymas/prideti-varzybas'
     | '/_admin/valdymas/varzybos'
     | '/_forum/forumas/issaugotos'
@@ -400,6 +412,13 @@ declare module '@tanstack/react-router' {
       path: '/valdymas/kategorijos'
       fullPath: '/valdymas/kategorijos'
       preLoaderRoute: typeof AdminValdymasKategorijosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/valdymas/kontaktai': {
+      id: '/_admin/valdymas/kontaktai'
+      path: '/valdymas/kontaktai'
+      fullPath: '/valdymas/kontaktai'
+      preLoaderRoute: typeof AdminValdymasKontaktaiRouteImport
       parentRoute: typeof AdminRoute
     }
     '/_admin/valdymas/prideti-varzybas': {
@@ -505,6 +524,7 @@ declare module '@tanstack/react-router' {
 
 interface AdminRouteChildren {
   AdminValdymasKategorijosRoute: typeof AdminValdymasKategorijosRoute
+  AdminValdymasKontaktaiRoute: typeof AdminValdymasKontaktaiRoute
   AdminValdymasPridetiVarzybasRoute: typeof AdminValdymasPridetiVarzybasRoute
   AdminValdymasVarzybosRoute: typeof AdminValdymasVarzybosRoute
   AdminValdymasIndexRoute: typeof AdminValdymasIndexRoute
@@ -514,6 +534,7 @@ interface AdminRouteChildren {
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminValdymasKategorijosRoute: AdminValdymasKategorijosRoute,
+  AdminValdymasKontaktaiRoute: AdminValdymasKontaktaiRoute,
   AdminValdymasPridetiVarzybasRoute: AdminValdymasPridetiVarzybasRoute,
   AdminValdymasVarzybosRoute: AdminValdymasVarzybosRoute,
   AdminValdymasIndexRoute: AdminValdymasIndexRoute,

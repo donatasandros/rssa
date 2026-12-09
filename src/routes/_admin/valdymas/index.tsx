@@ -37,7 +37,10 @@ function RouteComponent() {
     {
       label: "Kontaktai",
       value: stats.contacts,
-      badge: `${stats.unreadContacts} neskaityti`,
+      badge:
+        stats.unreadContacts > 0
+          ? `${stats.unreadContacts} neskaityti`
+          : undefined,
     },
   ]
 
@@ -66,7 +69,7 @@ function RouteComponent() {
             <Button
               variant="link"
               nativeButton={false}
-              render={<Link to="/valdymas" />}
+              render={<Link to="/valdymas/kontaktai" />}
               className="h-fit p-0"
             >
               Visi
@@ -81,7 +84,7 @@ function RouteComponent() {
               {recentContacts.map((contact) => (
                 <Link
                   key={contact.id}
-                  to="/valdymas"
+                  to="/valdymas/kontaktai"
                   className="hover:bg-muted/40 flex gap-3 px-4 py-3 transition-colors"
                 >
                   <span

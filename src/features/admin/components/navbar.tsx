@@ -31,10 +31,10 @@ export const menu: MenuItem[] = [
     title: "Varžybos",
     url: "/valdymas/varzybos",
   },
-  {
-    title: "Nuotraukos",
-    url: "/valdymas/nuotraukos",
-  },
+  // {
+  //   title: "Nuotraukos",
+  //   url: "/valdymas/nuotraukos",
+  // },
   {
     title: "Kontaktai",
     url: "/valdymas/kontaktai",
