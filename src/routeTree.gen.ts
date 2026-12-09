@@ -20,11 +20,14 @@ import { Route as SiteKontaktaiRouteImport } from './routes/_site/kontaktai'
 import { Route as SiteNuotraukosRouteImport } from './routes/_site/nuotraukos'
 import { Route as AdminValdymasIndexRouteImport } from './routes/_admin/valdymas/index'
 import { Route as AdminValdymasKategorijosRouteImport } from './routes/_admin/valdymas/kategorijos'
+import { Route as AdminValdymasPridetiVarzybasRouteImport } from './routes/_admin/valdymas/prideti-varzybas'
+import { Route as AdminValdymasVarzybosRouteImport } from './routes/_admin/valdymas/varzybos'
 import { Route as ForumForumasIndexRouteImport } from './routes/_forum/forumas/index'
 import { Route as ForumForumasIssaugotosRouteImport } from './routes/_forum/forumas/issaugotos'
 import { Route as ForumForumasKurtiTemaRouteImport } from './routes/_forum/forumas/kurti-tema'
 import { Route as SiteTaisyklesIndexRouteImport } from './routes/_site/taisykles/index'
 import { Route as SiteTaisyklesBenchrest25RouteImport } from './routes/_site/taisykles/benchrest25'
+import { Route as SiteVarzybosEventSlugRouteImport } from './routes/_site/varzybos/$eventSlug'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ForumForumasCategorySlugIndexRouteImport } from './routes/_forum/forumas/$categorySlug/index'
 import { Route as ForumForumasCategorySlugPostSlugRouteImport } from './routes/_forum/forumas/$categorySlug/$postSlug'
@@ -82,6 +85,17 @@ const AdminValdymasKategorijosRoute =
     path: '/valdymas/kategorijos',
     getParentRoute: () => AdminRoute,
   } as any)
+const AdminValdymasPridetiVarzybasRoute =
+  AdminValdymasPridetiVarzybasRouteImport.update({
+    id: '/valdymas/prideti-varzybas',
+    path: '/valdymas/prideti-varzybas',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminValdymasVarzybosRoute = AdminValdymasVarzybosRouteImport.update({
+  id: '/valdymas/varzybos',
+  path: '/valdymas/varzybos',
+  getParentRoute: () => AdminRoute,
+} as any)
 const ForumForumasIndexRoute = ForumForumasIndexRouteImport.update({
   id: '/forumas/',
   path: '/forumas/',
@@ -108,6 +122,11 @@ const SiteTaisyklesBenchrest25Route =
     path: '/taisykles/benchrest25',
     getParentRoute: () => SiteRoute,
   } as any)
+const SiteVarzybosEventSlugRoute = SiteVarzybosEventSlugRouteImport.update({
+  id: '/varzybos/$eventSlug',
+  path: '/varzybos/$eventSlug',
+  getParentRoute: () => SiteRoute,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -139,9 +158,12 @@ export interface FileRoutesByFullPath {
   '/kontaktai': typeof SiteKontaktaiRoute
   '/nuotraukos': typeof SiteNuotraukosRoute
   '/valdymas/kategorijos': typeof AdminValdymasKategorijosRoute
+  '/valdymas/prideti-varzybas': typeof AdminValdymasPridetiVarzybasRoute
+  '/valdymas/varzybos': typeof AdminValdymasVarzybosRoute
   '/forumas/issaugotos': typeof ForumForumasIssaugotosRoute
   '/forumas/kurti-tema': typeof ForumForumasKurtiTemaRoute
   '/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
+  '/varzybos/$eventSlug': typeof SiteVarzybosEventSlugRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/valdymas/': typeof AdminValdymasIndexRoute
   '/forumas/': typeof ForumForumasIndexRoute
@@ -157,9 +179,12 @@ export interface FileRoutesByTo {
   '/kontaktai': typeof SiteKontaktaiRoute
   '/nuotraukos': typeof SiteNuotraukosRoute
   '/valdymas/kategorijos': typeof AdminValdymasKategorijosRoute
+  '/valdymas/prideti-varzybas': typeof AdminValdymasPridetiVarzybasRoute
+  '/valdymas/varzybos': typeof AdminValdymasVarzybosRoute
   '/forumas/issaugotos': typeof ForumForumasIssaugotosRoute
   '/forumas/kurti-tema': typeof ForumForumasKurtiTemaRoute
   '/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
+  '/varzybos/$eventSlug': typeof SiteVarzybosEventSlugRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/valdymas': typeof AdminValdymasIndexRoute
   '/forumas': typeof ForumForumasIndexRoute
@@ -180,9 +205,12 @@ export interface FileRoutesById {
   '/_site/nuotraukos': typeof SiteNuotraukosRoute
   '/_site/': typeof SiteIndexRoute
   '/_admin/valdymas/kategorijos': typeof AdminValdymasKategorijosRoute
+  '/_admin/valdymas/prideti-varzybas': typeof AdminValdymasPridetiVarzybasRoute
+  '/_admin/valdymas/varzybos': typeof AdminValdymasVarzybosRoute
   '/_forum/forumas/issaugotos': typeof ForumForumasIssaugotosRoute
   '/_forum/forumas/kurti-tema': typeof ForumForumasKurtiTemaRoute
   '/_site/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
+  '/_site/varzybos/$eventSlug': typeof SiteVarzybosEventSlugRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/_admin/valdymas/': typeof AdminValdymasIndexRoute
   '/_forum/forumas/': typeof ForumForumasIndexRoute
@@ -200,9 +228,12 @@ export interface FileRouteTypes {
     | '/kontaktai'
     | '/nuotraukos'
     | '/valdymas/kategorijos'
+    | '/valdymas/prideti-varzybas'
+    | '/valdymas/varzybos'
     | '/forumas/issaugotos'
     | '/forumas/kurti-tema'
     | '/taisykles/benchrest25'
+    | '/varzybos/$eventSlug'
     | '/api/auth/$'
     | '/valdymas/'
     | '/forumas/'
@@ -218,9 +249,12 @@ export interface FileRouteTypes {
     | '/kontaktai'
     | '/nuotraukos'
     | '/valdymas/kategorijos'
+    | '/valdymas/prideti-varzybas'
+    | '/valdymas/varzybos'
     | '/forumas/issaugotos'
     | '/forumas/kurti-tema'
     | '/taisykles/benchrest25'
+    | '/varzybos/$eventSlug'
     | '/api/auth/$'
     | '/valdymas'
     | '/forumas'
@@ -240,9 +274,12 @@ export interface FileRouteTypes {
     | '/_site/nuotraukos'
     | '/_site/'
     | '/_admin/valdymas/kategorijos'
+    | '/_admin/valdymas/prideti-varzybas'
+    | '/_admin/valdymas/varzybos'
     | '/_forum/forumas/issaugotos'
     | '/_forum/forumas/kurti-tema'
     | '/_site/taisykles/benchrest25'
+    | '/_site/varzybos/$eventSlug'
     | '/api/auth/$'
     | '/_admin/valdymas/'
     | '/_forum/forumas/'
@@ -339,6 +376,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminValdymasKategorijosRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/_admin/valdymas/prideti-varzybas': {
+      id: '/_admin/valdymas/prideti-varzybas'
+      path: '/valdymas/prideti-varzybas'
+      fullPath: '/valdymas/prideti-varzybas'
+      preLoaderRoute: typeof AdminValdymasPridetiVarzybasRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/valdymas/varzybos': {
+      id: '/_admin/valdymas/varzybos'
+      path: '/valdymas/varzybos'
+      fullPath: '/valdymas/varzybos'
+      preLoaderRoute: typeof AdminValdymasVarzybosRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/_forum/forumas/': {
       id: '/_forum/forumas/'
       path: '/forumas'
@@ -374,6 +425,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteTaisyklesBenchrest25RouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/varzybos/$eventSlug': {
+      id: '/_site/varzybos/$eventSlug'
+      path: '/varzybos/$eventSlug'
+      fullPath: '/varzybos/$eventSlug'
+      preLoaderRoute: typeof SiteVarzybosEventSlugRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -407,11 +465,15 @@ declare module '@tanstack/react-router' {
 
 interface AdminRouteChildren {
   AdminValdymasKategorijosRoute: typeof AdminValdymasKategorijosRoute
+  AdminValdymasPridetiVarzybasRoute: typeof AdminValdymasPridetiVarzybasRoute
+  AdminValdymasVarzybosRoute: typeof AdminValdymasVarzybosRoute
   AdminValdymasIndexRoute: typeof AdminValdymasIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminValdymasKategorijosRoute: AdminValdymasKategorijosRoute,
+  AdminValdymasPridetiVarzybasRoute: AdminValdymasPridetiVarzybasRoute,
+  AdminValdymasVarzybosRoute: AdminValdymasVarzybosRoute,
   AdminValdymasIndexRoute: AdminValdymasIndexRoute,
 }
 
@@ -454,6 +516,7 @@ interface SiteRouteChildren {
   SiteNuotraukosRoute: typeof SiteNuotraukosRoute
   SiteIndexRoute: typeof SiteIndexRoute
   SiteTaisyklesBenchrest25Route: typeof SiteTaisyklesBenchrest25Route
+  SiteVarzybosEventSlugRoute: typeof SiteVarzybosEventSlugRoute
   SiteTaisyklesIndexRoute: typeof SiteTaisyklesIndexRoute
 }
 
@@ -462,6 +525,7 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteNuotraukosRoute: SiteNuotraukosRoute,
   SiteIndexRoute: SiteIndexRoute,
   SiteTaisyklesBenchrest25Route: SiteTaisyklesBenchrest25Route,
+  SiteVarzybosEventSlugRoute: SiteVarzybosEventSlugRoute,
   SiteTaisyklesIndexRoute: SiteTaisyklesIndexRoute,
 }
 

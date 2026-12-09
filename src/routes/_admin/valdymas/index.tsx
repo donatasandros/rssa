@@ -112,14 +112,6 @@ function RouteComponent() {
         <section className="bg-background overflow-hidden rounded-xl border">
           <div className="flex items-center justify-between border-b px-4 py-3">
             <h2 className="font-medium">Naujausios temos</h2>
-            <Button
-              variant="link"
-              nativeButton={false}
-              render={<Link to="/valdymas" />}
-              className="h-fit p-0"
-            >
-              Visos
-            </Button>
           </div>
           {recentPosts.length === 0 ? (
             <p className="text-muted-foreground p-4 text-sm">

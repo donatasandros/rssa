@@ -40,10 +40,6 @@ export function CategoryDeleteDialog({
         toast.add({
           type: "success",
           title: "Kategorija sėkmingai ištrinta",
-          description:
-            category.postCount > 0
-              ? `Kartu ištrinta temų: ${category.postCount}`
-              : undefined,
         })
 
         onOpenChange(false)

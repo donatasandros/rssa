@@ -1,4 +1,5 @@
 export * from "./auth"
 export * from "./contact"
+export * from "./event"
 export * from "./image"
 export * from "./forum"

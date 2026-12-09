@@ -36,6 +36,13 @@
       "when": 1796763051926,
       "tag": "0004_slim_sunfire",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796833611907,
+      "tag": "0005_clammy_nico_minoru",
+      "breakpoints": true
     }
   ]
 }
