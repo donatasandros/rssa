@@ -11,7 +11,7 @@ import {
   postFormSchema,
   updatePostSchema,
 } from "./schemas"
-import { slugifyText } from "#/lib/slug.ts"
+import { slugifyText } from "#/lib/slug"
 
 export const getForumCategories = createServerFn({ method: "GET" }).handler(
   async () => {
@@ -147,6 +147,7 @@ export const getForumPost = createServerFn({ method: "GET" })
       content: sanitizeRichText(existing.content),
       isBookmarked: Boolean(bookmarked),
       canBookmark: Boolean(session),
+      canEdit: Boolean(userId) && (existing.author.id === userId || isAdmin),
       canDelete: Boolean(userId) && (existing.author.id === userId || isAdmin),
     }
   })
@@ -457,7 +458,7 @@ export const updatePost = createServerFn({ method: "POST" })
       existing.authorId === session.user.id || session.user.role === "ADMIN"
 
     if (!canEdit) {
-      throw new Error("Neturite teisės redaguoti šios temos")
+      throw new Error("Neturite prieigos redaguoti šios temos")
     }
 
     await db

@@ -16,10 +16,12 @@ import {
   BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbSeparator,
-} from "#/components/ui/breadcrumb.tsx"
+} from "#/components/ui/breadcrumb"
 import { CommentForm } from "#/features/forum/components/comment-form"
 import { CommentList } from "#/features/forum/components/comment-list"
 import { Card, CardContent } from "#/components/ui/card"
+import { PencilIcon } from "lucide-react"
+import { Button } from "#/components/ui/button"
 
 export const Route = createFileRoute("/_forum/forumas/$categorySlug/$postSlug")(
   {
@@ -97,6 +99,21 @@ function RouteComponent() {
         <div className="flex shrink-0 gap-1">
           {post.canBookmark && (
             <BookmarkButton isBookmarked={post.isBookmarked} postId={post.id} />
+          )}
+          {post.canEdit && (
+            <Button
+              variant="ghost"
+              size="icon"
+              nativeButton={false}
+              render={
+                <Link
+                  to="/forumas/redaguoti-tema/$postId"
+                  params={{ postId: post.id }}
+                />
+              }
+            >
+              <PencilIcon />
+            </Button>
           )}
           {post.canDelete && (
             <DeletePostButton

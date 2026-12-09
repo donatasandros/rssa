@@ -19,7 +19,7 @@ function RouteComponent() {
   const categories = Route.useLoaderData()
 
   return (
-    <div className="">
+    <div>
       <div className="mb-6 space-y-2 border-b pb-4 md:mb-8">
         <h1 className="mb-1 text-3xl font-semibold">Kurti temą</h1>
         <p className="text-muted-foreground">
