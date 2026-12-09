@@ -17,4 +17,5 @@ export type UserProfile = {
   posts: ProfilePost[]
   postCount: number
   commentCount: number
+  isOwnProfile: boolean
 }

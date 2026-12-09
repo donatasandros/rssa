@@ -3,6 +3,7 @@ import { Badge } from "#/components/ui/badge"
 import { Button } from "#/components/ui/button"
 import { Card, CardContent } from "#/components/ui/card"
 import { toast } from "#/components/ui/toast"
+import { ProfileEditDialog } from "#/features/profiles/components/profile-edit-dialog"
 import { getUserProfile } from "#/features/profiles/server"
 import { formatDate, relativeDate } from "#/lib/date"
 import { seoMeta, SITE_URL } from "#/lib/seo"
@@ -59,22 +60,25 @@ function RouteComponent() {
 
   return (
     <div className="mx-auto">
-      <header className="flex flex-col gap-4 border-b pb-6 sm:flex-row sm:items-center">
-        <Avatar className="size-20">
-          <AvatarImage
-            src={profile.user.image ?? undefined}
-            alt={profile.user.name}
-          />
-          <AvatarFallback className="text-2xl">
-            {profile.user.name.charAt(0)}
-          </AvatarFallback>
-        </Avatar>
-        <div className="space-y-1">
-          <h1 className="text-3xl font-semibold">{profile.user.name}</h1>
-          <p className="text-muted-foreground">
-            {profile.user.role === "ADMIN" ? "Administratorius" : "Narys"}
-          </p>
+      <header className="flex flex-col gap-4 border-b pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <Avatar className="size-20">
+            <AvatarImage
+              src={profile.user.image ?? undefined}
+              alt={profile.user.name}
+            />
+            <AvatarFallback className="text-2xl">
+              {profile.user.name.charAt(0)}
+            </AvatarFallback>
+          </Avatar>
+          <div className="min-w-0 flex-1 space-y-1">
+            <h1 className="text-3xl font-semibold">{profile.user.name}</h1>
+            <p className="text-muted-foreground">
+              {profile.user.role === "ADMIN" ? "Administratorius" : "Narys"}
+            </p>
+          </div>
         </div>
+        {profile.isOwnProfile && <ProfileEditDialog name={profile.user.name} />}
       </header>
       <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,1fr)_360px]">
         <section className="min-w-0">

@@ -1,8 +1,11 @@
+import { auth } from "#/lib/auth"
 import { db } from "#/lib/db"
 import { category, comment, post, user } from "#/lib/db/schema"
 import { createServerFn } from "@tanstack/react-start"
-import { count, desc, eq } from "drizzle-orm"
+import { getRequestHeaders } from "@tanstack/react-start/server"
+import { and, count, desc, eq, ne, sql } from "drizzle-orm"
 import * as z from "zod"
+import { profileNameSchema } from "./schemas"
 import type { UserProfile } from "./types"
 
 export const getUserProfile = createServerFn({ method: "GET" })
@@ -23,6 +26,8 @@ export const getUserProfile = createServerFn({ method: "GET" })
     if (!profile) {
       return null
     }
+
+    const session = await auth.api.getSession({ headers: getRequestHeaders() })
 
     const [posts, postCountRows, commentCountRows] = await Promise.all([
       db
@@ -56,5 +61,35 @@ export const getUserProfile = createServerFn({ method: "GET" })
       posts,
       postCount: Number(postCountRows[0].count),
       commentCount: Number(commentCountRows[0].count),
+      isOwnProfile: session?.user.id === profile.id,
     }
+  })
+
+export const updateProfile = createServerFn({ method: "POST" })
+  .validator(profileNameSchema)
+  .handler(async ({ data }) => {
+    const session = await auth.api.getSession({ headers: getRequestHeaders() })
+
+    if (!session) {
+      throw new Error("Unauthorized")
+    }
+
+    const existingName = await db.query.user.findFirst({
+      where: and(
+        ne(user.id, session.user.id),
+        sql`lower(${user.name}) = lower(${data.name})`,
+      ),
+      columns: { id: true },
+    })
+
+    if (existingName) {
+      throw new Error("Toks slapyvardis jau užimtas")
+    }
+
+    await db
+      .update(user)
+      .set({ name: data.name })
+      .where(eq(user.id, session.user.id))
+
+    return { ok: true }
   })
