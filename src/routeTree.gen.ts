@@ -19,6 +19,7 @@ import { Route as SiteIndexRouteImport } from './routes/_site/index'
 import { Route as SiteKontaktaiRouteImport } from './routes/_site/kontaktai'
 import { Route as SiteNuotraukosRouteImport } from './routes/_site/nuotraukos'
 import { Route as AdminValdymasIndexRouteImport } from './routes/_admin/valdymas/index'
+import { Route as AdminValdymasKategorijosRouteImport } from './routes/_admin/valdymas/kategorijos'
 import { Route as ForumForumasIndexRouteImport } from './routes/_forum/forumas/index'
 import { Route as ForumForumasIssaugotosRouteImport } from './routes/_forum/forumas/issaugotos'
 import { Route as ForumForumasKurtiTemaRouteImport } from './routes/_forum/forumas/kurti-tema'
@@ -75,6 +76,12 @@ const AdminValdymasIndexRoute = AdminValdymasIndexRouteImport.update({
   path: '/valdymas/',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminValdymasKategorijosRoute =
+  AdminValdymasKategorijosRouteImport.update({
+    id: '/valdymas/kategorijos',
+    path: '/valdymas/kategorijos',
+    getParentRoute: () => AdminRoute,
+  } as any)
 const ForumForumasIndexRoute = ForumForumasIndexRouteImport.update({
   id: '/forumas/',
   path: '/forumas/',
@@ -131,6 +138,7 @@ export interface FileRoutesByFullPath {
   '/registracija': typeof AuthRegistracijaRoute
   '/kontaktai': typeof SiteKontaktaiRoute
   '/nuotraukos': typeof SiteNuotraukosRoute
+  '/valdymas/kategorijos': typeof AdminValdymasKategorijosRoute
   '/forumas/issaugotos': typeof ForumForumasIssaugotosRoute
   '/forumas/kurti-tema': typeof ForumForumasKurtiTemaRoute
   '/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
@@ -148,6 +156,7 @@ export interface FileRoutesByTo {
   '/registracija': typeof AuthRegistracijaRoute
   '/kontaktai': typeof SiteKontaktaiRoute
   '/nuotraukos': typeof SiteNuotraukosRoute
+  '/valdymas/kategorijos': typeof AdminValdymasKategorijosRoute
   '/forumas/issaugotos': typeof ForumForumasIssaugotosRoute
   '/forumas/kurti-tema': typeof ForumForumasKurtiTemaRoute
   '/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
@@ -170,6 +179,7 @@ export interface FileRoutesById {
   '/_site/kontaktai': typeof SiteKontaktaiRoute
   '/_site/nuotraukos': typeof SiteNuotraukosRoute
   '/_site/': typeof SiteIndexRoute
+  '/_admin/valdymas/kategorijos': typeof AdminValdymasKategorijosRoute
   '/_forum/forumas/issaugotos': typeof ForumForumasIssaugotosRoute
   '/_forum/forumas/kurti-tema': typeof ForumForumasKurtiTemaRoute
   '/_site/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
@@ -189,6 +199,7 @@ export interface FileRouteTypes {
     | '/registracija'
     | '/kontaktai'
     | '/nuotraukos'
+    | '/valdymas/kategorijos'
     | '/forumas/issaugotos'
     | '/forumas/kurti-tema'
     | '/taisykles/benchrest25'
@@ -206,6 +217,7 @@ export interface FileRouteTypes {
     | '/registracija'
     | '/kontaktai'
     | '/nuotraukos'
+    | '/valdymas/kategorijos'
     | '/forumas/issaugotos'
     | '/forumas/kurti-tema'
     | '/taisykles/benchrest25'
@@ -227,6 +239,7 @@ export interface FileRouteTypes {
     | '/_site/kontaktai'
     | '/_site/nuotraukos'
     | '/_site/'
+    | '/_admin/valdymas/kategorijos'
     | '/_forum/forumas/issaugotos'
     | '/_forum/forumas/kurti-tema'
     | '/_site/taisykles/benchrest25'
@@ -319,6 +332,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminValdymasIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/_admin/valdymas/kategorijos': {
+      id: '/_admin/valdymas/kategorijos'
+      path: '/valdymas/kategorijos'
+      fullPath: '/valdymas/kategorijos'
+      preLoaderRoute: typeof AdminValdymasKategorijosRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/_forum/forumas/': {
       id: '/_forum/forumas/'
       path: '/forumas'
@@ -386,10 +406,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteChildren {
+  AdminValdymasKategorijosRoute: typeof AdminValdymasKategorijosRoute
   AdminValdymasIndexRoute: typeof AdminValdymasIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminValdymasKategorijosRoute: AdminValdymasKategorijosRoute,
   AdminValdymasIndexRoute: AdminValdymasIndexRoute,
 }
 
