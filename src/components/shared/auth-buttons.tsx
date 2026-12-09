@@ -76,10 +76,19 @@ export function AuthButtons() {
       />
       <DropdownMenuContent className="min-w-36" align="end">
         <DropdownMenuGroup>
-          <DropdownMenuItem render={<Link to="/" />}>
-            <UserIcon />
-            Mano profilis
-          </DropdownMenuItem>
+          {session.user.slug && (
+            <DropdownMenuItem
+              render={
+                <Link
+                  to="/forumas/profilis/$slug"
+                  params={{ slug: session.user.slug }}
+                />
+              }
+            >
+              <UserIcon />
+              Mano profilis
+            </DropdownMenuItem>
+          )}
           {session.user.role === "ADMIN" && (
             <DropdownMenuItem render={<Link to="/valdymas" />}>
               <SettingsIcon />

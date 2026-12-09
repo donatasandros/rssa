@@ -46,15 +46,24 @@ export function PostList({ posts, canBookmark }: PostListProps) {
                 </div>
               </div>
               <div className="flex gap-2">
-                <Avatar size="lg">
-                  <AvatarImage
-                    src={post.author.image ?? undefined}
-                    alt={post.author.name}
-                  />
-                  <AvatarFallback>{post.author.name[0]}</AvatarFallback>
-                </Avatar>
+                <Link
+                  to="/forumas/profilis/$slug"
+                  params={{ slug: post.author.slug }}
+                >
+                  <Avatar size="lg">
+                    <AvatarImage
+                      src={post.author.image ?? undefined}
+                      alt={post.author.name}
+                    />
+                    <AvatarFallback>{post.author.name[0]}</AvatarFallback>
+                  </Avatar>
+                </Link>
                 <div className="text-sm">
-                  <Link to="/" className="hover:underline">
+                  <Link
+                    to="/forumas/profilis/$slug"
+                    params={{ slug: post.author.slug }}
+                    className="hover:underline"
+                  >
                     {post.author.name}
                   </Link>
                   <p className="text-muted-foreground">

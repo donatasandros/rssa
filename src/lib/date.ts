@@ -8,6 +8,10 @@ export function relativeDate(value: Date | string) {
   })
 }
 
-export function formatEventDate(value: Date | string) {
+export function formatDate(value: Date | string) {
   return format(new Date(value), "PPP", { locale: lt })
+}
+
+export function formatEventDate(value: Date | string) {
+  return formatDate(value)
 }

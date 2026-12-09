@@ -34,6 +34,7 @@ import { Route as AdminValdymasDalyviaiEventIdRouteImport } from './routes/_admi
 import { Route as AdminValdymasRedaguotiVarzybasEventIdRouteImport } from './routes/_admin/valdymas/redaguoti-varzybas/$eventId'
 import { Route as ForumForumasCategorySlugIndexRouteImport } from './routes/_forum/forumas/$categorySlug/index'
 import { Route as ForumForumasCategorySlugPostSlugRouteImport } from './routes/_forum/forumas/$categorySlug/$postSlug'
+import { Route as ForumForumasProfilisSlugRouteImport } from './routes/_forum/forumas/profilis/$slug'
 import { Route as ForumForumasRedaguotiTemaPostIdRouteImport } from './routes/_forum/forumas/redaguoti-tema/$postId'
 
 const AdminRoute = AdminRouteImport.update({
@@ -164,6 +165,12 @@ const ForumForumasCategorySlugPostSlugRoute =
     path: '/forumas/$categorySlug/$postSlug',
     getParentRoute: () => ForumRoute,
   } as any)
+const ForumForumasProfilisSlugRoute =
+  ForumForumasProfilisSlugRouteImport.update({
+    id: '/forumas/profilis/$slug',
+    path: '/forumas/profilis/$slug',
+    getParentRoute: () => ForumRoute,
+  } as any)
 const ForumForumasRedaguotiTemaPostIdRoute =
   ForumForumasRedaguotiTemaPostIdRouteImport.update({
     id: '/forumas/redaguoti-tema/$postId',
@@ -192,6 +199,7 @@ export interface FileRoutesByFullPath {
   '/valdymas/dalyviai/$eventId': typeof AdminValdymasDalyviaiEventIdRoute
   '/valdymas/redaguoti-varzybas/$eventId': typeof AdminValdymasRedaguotiVarzybasEventIdRoute
   '/forumas/$categorySlug/$postSlug': typeof ForumForumasCategorySlugPostSlugRoute
+  '/forumas/profilis/$slug': typeof ForumForumasProfilisSlugRoute
   '/forumas/redaguoti-tema/$postId': typeof ForumForumasRedaguotiTemaPostIdRoute
   '/forumas/$categorySlug/': typeof ForumForumasCategorySlugIndexRoute
 }
@@ -216,6 +224,7 @@ export interface FileRoutesByTo {
   '/valdymas/dalyviai/$eventId': typeof AdminValdymasDalyviaiEventIdRoute
   '/valdymas/redaguoti-varzybas/$eventId': typeof AdminValdymasRedaguotiVarzybasEventIdRoute
   '/forumas/$categorySlug/$postSlug': typeof ForumForumasCategorySlugPostSlugRoute
+  '/forumas/profilis/$slug': typeof ForumForumasProfilisSlugRoute
   '/forumas/redaguoti-tema/$postId': typeof ForumForumasRedaguotiTemaPostIdRoute
   '/forumas/$categorySlug': typeof ForumForumasCategorySlugIndexRoute
 }
@@ -245,6 +254,7 @@ export interface FileRoutesById {
   '/_admin/valdymas/dalyviai/$eventId': typeof AdminValdymasDalyviaiEventIdRoute
   '/_admin/valdymas/redaguoti-varzybas/$eventId': typeof AdminValdymasRedaguotiVarzybasEventIdRoute
   '/_forum/forumas/$categorySlug/$postSlug': typeof ForumForumasCategorySlugPostSlugRoute
+  '/_forum/forumas/profilis/$slug': typeof ForumForumasProfilisSlugRoute
   '/_forum/forumas/redaguoti-tema/$postId': typeof ForumForumasRedaguotiTemaPostIdRoute
   '/_forum/forumas/$categorySlug/': typeof ForumForumasCategorySlugIndexRoute
 }
@@ -271,6 +281,7 @@ export interface FileRouteTypes {
     | '/valdymas/dalyviai/$eventId'
     | '/valdymas/redaguoti-varzybas/$eventId'
     | '/forumas/$categorySlug/$postSlug'
+    | '/forumas/profilis/$slug'
     | '/forumas/redaguoti-tema/$postId'
     | '/forumas/$categorySlug/'
   fileRoutesByTo: FileRoutesByTo
@@ -295,6 +306,7 @@ export interface FileRouteTypes {
     | '/valdymas/dalyviai/$eventId'
     | '/valdymas/redaguoti-varzybas/$eventId'
     | '/forumas/$categorySlug/$postSlug'
+    | '/forumas/profilis/$slug'
     | '/forumas/redaguoti-tema/$postId'
     | '/forumas/$categorySlug'
   id:
@@ -323,6 +335,7 @@ export interface FileRouteTypes {
     | '/_admin/valdymas/dalyviai/$eventId'
     | '/_admin/valdymas/redaguoti-varzybas/$eventId'
     | '/_forum/forumas/$categorySlug/$postSlug'
+    | '/_forum/forumas/profilis/$slug'
     | '/_forum/forumas/redaguoti-tema/$postId'
     | '/_forum/forumas/$categorySlug/'
   fileRoutesById: FileRoutesById
@@ -512,6 +525,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ForumForumasCategorySlugPostSlugRouteImport
       parentRoute: typeof ForumRoute
     }
+    '/_forum/forumas/profilis/$slug': {
+      id: '/_forum/forumas/profilis/$slug'
+      path: '/forumas/profilis/$slug'
+      fullPath: '/forumas/profilis/$slug'
+      preLoaderRoute: typeof ForumForumasProfilisSlugRouteImport
+      parentRoute: typeof ForumRoute
+    }
     '/_forum/forumas/redaguoti-tema/$postId': {
       id: '/_forum/forumas/redaguoti-tema/$postId'
       path: '/forumas/redaguoti-tema/$postId'
@@ -562,6 +582,7 @@ interface ForumRouteChildren {
   ForumForumasKurtiTemaRoute: typeof ForumForumasKurtiTemaRoute
   ForumForumasIndexRoute: typeof ForumForumasIndexRoute
   ForumForumasCategorySlugPostSlugRoute: typeof ForumForumasCategorySlugPostSlugRoute
+  ForumForumasProfilisSlugRoute: typeof ForumForumasProfilisSlugRoute
   ForumForumasRedaguotiTemaPostIdRoute: typeof ForumForumasRedaguotiTemaPostIdRoute
   ForumForumasCategorySlugIndexRoute: typeof ForumForumasCategorySlugIndexRoute
 }
@@ -571,6 +592,7 @@ const ForumRouteChildren: ForumRouteChildren = {
   ForumForumasKurtiTemaRoute: ForumForumasKurtiTemaRoute,
   ForumForumasIndexRoute: ForumForumasIndexRoute,
   ForumForumasCategorySlugPostSlugRoute: ForumForumasCategorySlugPostSlugRoute,
+  ForumForumasProfilisSlugRoute: ForumForumasProfilisSlugRoute,
   ForumForumasRedaguotiTemaPostIdRoute: ForumForumasRedaguotiTemaPostIdRoute,
   ForumForumasCategorySlugIndexRoute: ForumForumasCategorySlugIndexRoute,
 }

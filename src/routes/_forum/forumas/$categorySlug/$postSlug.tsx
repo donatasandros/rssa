@@ -138,15 +138,21 @@ function RouteComponent() {
         </div>
       </div>
       <div className="flex items-center gap-3 py-8">
-        <Avatar size="lg">
-          <AvatarImage
-            src={post.author.image ?? undefined}
-            alt={post.author.name}
-          />
-          <AvatarFallback>{post.author.name[0]}</AvatarFallback>
-        </Avatar>
+        <Link to="/forumas/profilis/$slug" params={{ slug: post.author.slug }}>
+          <Avatar size="lg">
+            <AvatarImage
+              src={post.author.image ?? undefined}
+              alt={post.author.name}
+            />
+            <AvatarFallback>{post.author.name[0]}</AvatarFallback>
+          </Avatar>
+        </Link>
         <div className="text-sm">
-          <Link to={"/forumas"} className="hover:underline">
+          <Link
+            to="/forumas/profilis/$slug"
+            params={{ slug: post.author.slug }}
+            className="hover:underline"
+          >
             {post.author.name}
           </Link>
           <p className="text-muted-foreground">
