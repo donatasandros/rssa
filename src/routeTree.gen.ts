@@ -18,9 +18,11 @@ import { Route as AuthRegistracijaRouteImport } from './routes/_auth/registracij
 import { Route as SiteIndexRouteImport } from './routes/_site/index'
 import { Route as SiteKontaktaiRouteImport } from './routes/_site/kontaktai'
 import { Route as SiteNuotraukosRouteImport } from './routes/_site/nuotraukos'
+import { Route as ApiUploadRouteImport } from './routes/api/upload'
 import { Route as AdminValdymasIndexRouteImport } from './routes/_admin/valdymas/index'
 import { Route as AdminValdymasKategorijosRouteImport } from './routes/_admin/valdymas/kategorijos'
 import { Route as AdminValdymasKontaktaiRouteImport } from './routes/_admin/valdymas/kontaktai'
+import { Route as AdminValdymasNuotraukosRouteImport } from './routes/_admin/valdymas/nuotraukos'
 import { Route as AdminValdymasPridetiVarzybasRouteImport } from './routes/_admin/valdymas/prideti-varzybas'
 import { Route as AdminValdymasVarzybosRouteImport } from './routes/_admin/valdymas/varzybos'
 import { Route as ForumForumasIndexRouteImport } from './routes/_forum/forumas/index'
@@ -78,6 +80,11 @@ const SiteNuotraukosRoute = SiteNuotraukosRouteImport.update({
   path: '/nuotraukos',
   getParentRoute: () => SiteRoute,
 } as any)
+const ApiUploadRoute = ApiUploadRouteImport.update({
+  id: '/api/upload',
+  path: '/api/upload',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminValdymasIndexRoute = AdminValdymasIndexRouteImport.update({
   id: '/valdymas/',
   path: '/valdymas/',
@@ -92,6 +99,11 @@ const AdminValdymasKategorijosRoute =
 const AdminValdymasKontaktaiRoute = AdminValdymasKontaktaiRouteImport.update({
   id: '/valdymas/kontaktai',
   path: '/valdymas/kontaktai',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminValdymasNuotraukosRoute = AdminValdymasNuotraukosRouteImport.update({
+  id: '/valdymas/nuotraukos',
+  path: '/valdymas/nuotraukos',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminValdymasPridetiVarzybasRoute =
@@ -184,8 +196,10 @@ export interface FileRoutesByFullPath {
   '/registracija': typeof AuthRegistracijaRoute
   '/kontaktai': typeof SiteKontaktaiRoute
   '/nuotraukos': typeof SiteNuotraukosRoute
+  '/api/upload': typeof ApiUploadRoute
   '/valdymas/kategorijos': typeof AdminValdymasKategorijosRoute
   '/valdymas/kontaktai': typeof AdminValdymasKontaktaiRoute
+  '/valdymas/nuotraukos': typeof AdminValdymasNuotraukosRoute
   '/valdymas/prideti-varzybas': typeof AdminValdymasPridetiVarzybasRoute
   '/valdymas/varzybos': typeof AdminValdymasVarzybosRoute
   '/forumas/issaugotos': typeof ForumForumasIssaugotosRoute
@@ -209,8 +223,10 @@ export interface FileRoutesByTo {
   '/registracija': typeof AuthRegistracijaRoute
   '/kontaktai': typeof SiteKontaktaiRoute
   '/nuotraukos': typeof SiteNuotraukosRoute
+  '/api/upload': typeof ApiUploadRoute
   '/valdymas/kategorijos': typeof AdminValdymasKategorijosRoute
   '/valdymas/kontaktai': typeof AdminValdymasKontaktaiRoute
+  '/valdymas/nuotraukos': typeof AdminValdymasNuotraukosRoute
   '/valdymas/prideti-varzybas': typeof AdminValdymasPridetiVarzybasRoute
   '/valdymas/varzybos': typeof AdminValdymasVarzybosRoute
   '/forumas/issaugotos': typeof ForumForumasIssaugotosRoute
@@ -238,9 +254,11 @@ export interface FileRoutesById {
   '/_auth/registracija': typeof AuthRegistracijaRoute
   '/_site/kontaktai': typeof SiteKontaktaiRoute
   '/_site/nuotraukos': typeof SiteNuotraukosRoute
+  '/api/upload': typeof ApiUploadRoute
   '/_site/': typeof SiteIndexRoute
   '/_admin/valdymas/kategorijos': typeof AdminValdymasKategorijosRoute
   '/_admin/valdymas/kontaktai': typeof AdminValdymasKontaktaiRoute
+  '/_admin/valdymas/nuotraukos': typeof AdminValdymasNuotraukosRoute
   '/_admin/valdymas/prideti-varzybas': typeof AdminValdymasPridetiVarzybasRoute
   '/_admin/valdymas/varzybos': typeof AdminValdymasVarzybosRoute
   '/_forum/forumas/issaugotos': typeof ForumForumasIssaugotosRoute
@@ -266,8 +284,10 @@ export interface FileRouteTypes {
     | '/registracija'
     | '/kontaktai'
     | '/nuotraukos'
+    | '/api/upload'
     | '/valdymas/kategorijos'
     | '/valdymas/kontaktai'
+    | '/valdymas/nuotraukos'
     | '/valdymas/prideti-varzybas'
     | '/valdymas/varzybos'
     | '/forumas/issaugotos'
@@ -291,8 +311,10 @@ export interface FileRouteTypes {
     | '/registracija'
     | '/kontaktai'
     | '/nuotraukos'
+    | '/api/upload'
     | '/valdymas/kategorijos'
     | '/valdymas/kontaktai'
+    | '/valdymas/nuotraukos'
     | '/valdymas/prideti-varzybas'
     | '/valdymas/varzybos'
     | '/forumas/issaugotos'
@@ -319,9 +341,11 @@ export interface FileRouteTypes {
     | '/_auth/registracija'
     | '/_site/kontaktai'
     | '/_site/nuotraukos'
+    | '/api/upload'
     | '/_site/'
     | '/_admin/valdymas/kategorijos'
     | '/_admin/valdymas/kontaktai'
+    | '/_admin/valdymas/nuotraukos'
     | '/_admin/valdymas/prideti-varzybas'
     | '/_admin/valdymas/varzybos'
     | '/_forum/forumas/issaugotos'
@@ -345,6 +369,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRouteWithChildren
   ForumRoute: typeof ForumRouteWithChildren
   SiteRoute: typeof SiteRouteWithChildren
+  ApiUploadRoute: typeof ApiUploadRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -413,6 +438,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteNuotraukosRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/api/upload': {
+      id: '/api/upload'
+      path: '/api/upload'
+      fullPath: '/api/upload'
+      preLoaderRoute: typeof ApiUploadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_admin/valdymas/': {
       id: '/_admin/valdymas/'
       path: '/valdymas'
@@ -432,6 +464,13 @@ declare module '@tanstack/react-router' {
       path: '/valdymas/kontaktai'
       fullPath: '/valdymas/kontaktai'
       preLoaderRoute: typeof AdminValdymasKontaktaiRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/valdymas/nuotraukos': {
+      id: '/_admin/valdymas/nuotraukos'
+      path: '/valdymas/nuotraukos'
+      fullPath: '/valdymas/nuotraukos'
+      preLoaderRoute: typeof AdminValdymasNuotraukosRouteImport
       parentRoute: typeof AdminRoute
     }
     '/_admin/valdymas/prideti-varzybas': {
@@ -545,6 +584,7 @@ declare module '@tanstack/react-router' {
 interface AdminRouteChildren {
   AdminValdymasKategorijosRoute: typeof AdminValdymasKategorijosRoute
   AdminValdymasKontaktaiRoute: typeof AdminValdymasKontaktaiRoute
+  AdminValdymasNuotraukosRoute: typeof AdminValdymasNuotraukosRoute
   AdminValdymasPridetiVarzybasRoute: typeof AdminValdymasPridetiVarzybasRoute
   AdminValdymasVarzybosRoute: typeof AdminValdymasVarzybosRoute
   AdminValdymasIndexRoute: typeof AdminValdymasIndexRoute
@@ -555,6 +595,7 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminValdymasKategorijosRoute: AdminValdymasKategorijosRoute,
   AdminValdymasKontaktaiRoute: AdminValdymasKontaktaiRoute,
+  AdminValdymasNuotraukosRoute: AdminValdymasNuotraukosRoute,
   AdminValdymasPridetiVarzybasRoute: AdminValdymasPridetiVarzybasRoute,
   AdminValdymasVarzybosRoute: AdminValdymasVarzybosRoute,
   AdminValdymasIndexRoute: AdminValdymasIndexRoute,
@@ -624,6 +665,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRouteWithChildren,
   ForumRoute: ForumRouteWithChildren,
   SiteRoute: SiteRouteWithChildren,
+  ApiUploadRoute: ApiUploadRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
