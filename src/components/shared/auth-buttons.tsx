@@ -56,7 +56,7 @@ export function AuthButtons() {
             size="icon-lg"
             className="size-10 rounded-full"
           >
-            <Avatar className="size-10">
+            <Avatar size="lg">
               <AvatarImage
                 src={session.user.image ?? undefined}
                 alt={session.user.name}

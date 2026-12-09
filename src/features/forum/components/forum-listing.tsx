@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router"
 import { CategoryList } from "./category-list"
-import type { Post, Category } from "../types"
+import type { Category, PostWithAuthorAndCategory } from "../types"
 import { Button } from "#/components/ui/button"
+import { PostList } from "./post-list"
 
 type ForumListingProps = {
-  posts: Post[]
+  posts: PostWithAuthorAndCategory[]
   selectedCategory: Category | null
 }
 
@@ -34,7 +35,7 @@ export function ForumListing({ posts, selectedCategory }: ForumListingProps) {
           <CategoryList />
         </div>
         <div className="min-w-0 flex-1">
-          <pre>{JSON.stringify(posts, null, 2)}</pre>
+          <PostList posts={posts} />
         </div>
       </div>
     </div>

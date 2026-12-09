@@ -11,7 +11,7 @@ function RouteComponent() {
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
-      <div className="container mx-auto mt-8 px-8 md:mt-12">
+      <div className="container mx-auto px-8 py-8 md:py-12">
         <Outlet />
       </div>
     </div>

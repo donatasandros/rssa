@@ -15,5 +15,6 @@ export const Route = createFileRoute("/_forum/forumas/$categorySlug")({
 
 function RouteComponent() {
   const { posts, selectedCategory } = Route.useLoaderData()
+
   return <ForumListing posts={posts} selectedCategory={selectedCategory} />
 }
