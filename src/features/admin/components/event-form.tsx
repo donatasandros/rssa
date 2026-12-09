@@ -17,36 +17,61 @@ import { toast } from "#/components/ui/toast"
 import { RichTextEditor } from "#/features/forum/components/rich-text-editor"
 import { EVENT_CATEGORIES, eventInputSchema } from "../schemas"
 import type { EventCategory } from "../schemas"
-import { createEvent } from "../events"
+import { createEvent, updateEvent } from "../events"
 
-export function EventForm() {
+export type EventFormEvent = {
+  id: string
+  title: string
+  date: string
+  categories: EventCategory[]
+  content: string
+}
+
+type EventFormProps = {
+  mode?: "create" | "edit"
+  event?: EventFormEvent
+}
+
+export function EventForm({ mode = "create", event }: EventFormProps = {}) {
   const router = useRouter()
+  const isEdit = mode === "edit" && Boolean(event)
+  const submitLabel = isEdit ? "Atnaujinti varžybas" : "Sukurti varžybas"
+  const submittingLabel = isEdit ? "Atnaujinama..." : "Kuriama..."
 
   const form = useForm({
     defaultValues: {
-      title: "",
-      date: "",
-      categories: [] as EventCategory[],
-      content: "",
+      title: event?.title ?? "",
+      date: event?.date ?? "",
+      categories: event?.categories ?? [],
+      content: event?.content ?? "",
     },
     validators: {
       onSubmit: eventInputSchema,
     },
     onSubmit: async ({ value }) => {
       try {
-        await createEvent({ data: value })
+        if (isEdit && event) {
+          await updateEvent({ data: { id: event.id, ...value } })
+        } else {
+          await createEvent({ data: value })
+        }
+
         await router.invalidate()
 
         toast.add({
           type: "success",
-          title: "Varžybos sėkmingai sukurtos",
+          title: isEdit
+            ? "Varžybos sėkmingai atnaujintos"
+            : "Varžybos sėkmingai sukurtos",
         })
 
         await router.navigate({ to: "/valdymas/varzybos" })
       } catch {
         toast.add({
           type: "error",
-          title: "Įvyko klaida, bandant sukurti varžybas",
+          title: isEdit
+            ? "Įvyko klaida, bandant atnaujinti varžybas"
+            : "Įvyko klaida, bandant sukurti varžybas",
           description:
             "Pabandykite dar kartą vėliau arba susisiekite su mumis.",
         })
@@ -57,9 +82,9 @@ export function EventForm() {
   return (
     <form
       id="event-form"
-      onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
+      onSubmit={(e) => {
+        e.preventDefault()
+        e.stopPropagation()
         form.handleSubmit()
       }}
     >
@@ -78,7 +103,7 @@ export function EventForm() {
                   name={field.name}
                   value={field.state.value}
                   onBlur={field.handleBlur}
-                  onChange={(event) => field.handleChange(event.target.value)}
+                  onChange={(e) => field.handleChange(e.target.value)}
                   aria-invalid={isInvalid}
                   placeholder="Vasaros varžybos"
                   autoComplete="off"
@@ -103,7 +128,7 @@ export function EventForm() {
                   type="date"
                   value={field.state.value}
                   onBlur={field.handleBlur}
-                  onChange={(event) => field.handleChange(event.target.value)}
+                  onChange={(e) => field.handleChange(e.target.value)}
                   aria-invalid={isInvalid}
                 />
                 {isInvalid && <FieldError errors={field.state.meta.errors} />}
@@ -199,7 +224,7 @@ export function EventForm() {
           >
             {([canSubmit, isSubmitting]) => (
               <Button type="submit" disabled={!canSubmit || isSubmitting}>
-                {isSubmitting ? "Kuriama..." : "Sukurti varžybas"}
+                {isSubmitting ? submittingLabel : submitLabel}
               </Button>
             )}
           </form.Subscribe>

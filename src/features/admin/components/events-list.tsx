@@ -11,7 +11,7 @@ import { Link } from "@tanstack/react-router"
 import type { AdminEvent } from "../events"
 import { Badge } from "#/components/ui/badge"
 import { Button } from "#/components/ui/button"
-import { ExternalLinkIcon, TrashIcon } from "lucide-react"
+import { ExternalLinkIcon, PencilIcon, TrashIcon } from "lucide-react"
 
 type EventsListProps = {
   events: AdminEvent[]
@@ -28,7 +28,7 @@ export function EventsList({ events, onDelete }: EventsListProps) {
             <TableHead>Pavadinimas</TableHead>
             <TableHead>Kategorijos</TableHead>
             <TableHead>Dalyviai</TableHead>
-            <TableHead className="w-[100px]">Veiksmai</TableHead>
+            <TableHead className="w-[130px] text-right">Veiksmai</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -58,6 +58,20 @@ export function EventsList({ events, onDelete }: EventsListProps) {
               <TableCell>{event.participantCount}</TableCell>
               <TableCell>
                 <div className="flex justify-end gap-1">
+                  <Button
+                    size="icon-sm"
+                    variant="ghost"
+                    nativeButton={false}
+                    render={
+                      <Link
+                        to="/valdymas/redaguoti-varzybas/$eventId"
+                        params={{ eventId: event.id }}
+                      />
+                    }
+                    aria-label="Redaguoti varžybas"
+                  >
+                    <PencilIcon />
+                  </Button>
                   <Button
                     size="icon-sm"
                     variant="ghost"

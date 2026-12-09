@@ -42,4 +42,8 @@ export const eventInputSchema = z.object({
   content: z.string().trim().min(1, "Turinys negali būti tuščias"),
 })
 
+export const updateEventSchema = eventInputSchema.extend({
+  id: z.string(),
+})
+
 export const deleteEventSchema = z.object({ id: z.string() })

@@ -33,7 +33,7 @@ export function CategoryList({
             <TableHead>Trumpinys</TableHead>
             <TableHead className="max-md:hidden">Temos</TableHead>
             <TableHead className="max-lg:hidden">Atnaujinta</TableHead>
-            <TableHead className="w-[100px]">Veiksmai</TableHead>
+            <TableHead className="w-[100px] text-right">Veiksmai</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
