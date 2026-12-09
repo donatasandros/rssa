@@ -6,7 +6,12 @@ import { createServerFn } from "@tanstack/react-start"
 import { getRequestHeaders } from "@tanstack/react-start/server"
 import { and, asc, desc, eq } from "drizzle-orm"
 import * as z from "zod"
-import { createCommentSchema } from "./schemas"
+import {
+  createCommentSchema,
+  postFormSchema,
+  updatePostSchema,
+} from "./schemas"
+import { slugifyText } from "#/lib/slug.ts"
 
 export const getForumCategories = createServerFn({ method: "GET" }).handler(
   async () => {
@@ -334,6 +339,134 @@ export const deleteComment = createServerFn({ method: "POST" })
     }
 
     await db.delete(comment).where(eq(comment.id, data.commentId))
+
+    return { ok: true }
+  })
+
+async function generateUniquePostSlug(title: string) {
+  const base = slugifyText(title) || "tema"
+  let slug = base
+  let suffix = 2
+
+  while (
+    await db.query.post.findFirst({
+      where: eq(post.slug, slug),
+      columns: { id: true },
+    })
+  ) {
+    slug = `${base}-${suffix++}`
+  }
+
+  return slug
+}
+
+export const getPostForEdit = createServerFn({ method: "GET" })
+  .validator(z.object({ postId: z.string() }))
+  .handler(async ({ data }) => {
+    const session = await auth.api.getSession({ headers: getRequestHeaders() })
+
+    if (!session) {
+      throw new Error("Unauthorized")
+    }
+
+    const result = await db
+      .select({
+        id: post.id,
+        title: post.title,
+        slug: post.slug,
+        content: post.content,
+        authorId: post.authorId,
+        category: {
+          id: category.id,
+          title: category.title,
+          slug: category.slug,
+        },
+      })
+      .from(post)
+      .innerJoin(category, eq(post.categoryId, category.id))
+      .where(eq(post.id, data.postId))
+      .limit(1)
+
+    const existing = result.at(0)
+
+    if (!existing) {
+      return null
+    }
+
+    if (
+      existing.authorId !== session.user.id &&
+      session.user.role !== "ADMIN"
+    ) {
+      return null
+    }
+
+    return existing
+  })
+
+export const createPost = createServerFn({ method: "POST" })
+  .validator(postFormSchema)
+  .handler(async ({ data }) => {
+    const session = await auth.api.getSession({ headers: getRequestHeaders() })
+
+    if (!session) {
+      throw new Error("Unauthorized")
+    }
+
+    const selectedCategory = await db.query.category.findFirst({
+      where: eq(category.id, data.categoryId),
+    })
+
+    if (!selectedCategory) {
+      throw new Error("Kategorija nerasta")
+    }
+
+    const slug = await generateUniquePostSlug(data.title)
+
+    await db.insert(post).values({
+      title: data.title.trim(),
+      slug,
+      categoryId: selectedCategory.id,
+      authorId: session.user.id,
+      content: sanitizeRichText(data.content),
+    })
+
+    return {
+      slug,
+      categorySlug: selectedCategory.slug,
+    }
+  })
+
+export const updatePost = createServerFn({ method: "POST" })
+  .validator(updatePostSchema)
+  .handler(async ({ data }) => {
+    const session = await auth.api.getSession({ headers: getRequestHeaders() })
+
+    if (!session) {
+      throw new Error("Unauthorized")
+    }
+
+    const existing = await db.query.post.findFirst({
+      where: eq(post.id, data.postId),
+    })
+
+    if (!existing) {
+      throw new Error("Tema nerasta")
+    }
+
+    const canEdit =
+      existing.authorId === session.user.id || session.user.role === "ADMIN"
+
+    if (!canEdit) {
+      throw new Error("Neturite teisės redaguoti šios temos")
+    }
+
+    await db
+      .update(post)
+      .set({
+        title: data.title.trim(),
+        content: sanitizeRichText(data.content),
+      })
+      .where(eq(post.id, data.postId))
 
     return { ok: true }
   })

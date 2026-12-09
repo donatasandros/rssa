@@ -46,7 +46,7 @@ export function CommentList({ comments, canComment }: CommentListProps) {
                 <DeleteCommentButton commentId={comment.id} />
               )}
             </div>
-            <p className="mt-2 text-sm leading-relaxed break-words whitespace-pre-wrap">
+            <p className="mt-2 text-sm leading-relaxed wrap-break-word whitespace-pre-wrap">
               {comment.content}
             </p>
           </div>

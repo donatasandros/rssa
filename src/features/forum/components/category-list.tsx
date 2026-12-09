@@ -53,7 +53,7 @@ export function CategoryList() {
                   />
                 }
                 className={navigationMenuTriggerStyle({
-                  className: `h-auto min-h-9 w-full justify-start text-left whitespace-nowrap md:break-words md:whitespace-normal ${
+                  className: `h-auto min-h-9 w-full justify-start text-left whitespace-nowrap md:wrap-break-word md:whitespace-normal ${
                     location.pathname === `/forumas/${category.slug}`
                       ? "bg-muted"
                       : ""

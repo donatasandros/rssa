@@ -19,11 +19,13 @@ import { Route as SiteKontaktaiRouteImport } from './routes/_site/kontaktai'
 import { Route as SiteNuotraukosRouteImport } from './routes/_site/nuotraukos'
 import { Route as ForumForumasIndexRouteImport } from './routes/_forum/forumas/index'
 import { Route as ForumForumasIssaugotosRouteImport } from './routes/_forum/forumas/issaugotos'
+import { Route as ForumForumasKurtiTemaRouteImport } from './routes/_forum/forumas/kurti-tema'
 import { Route as SiteTaisyklesIndexRouteImport } from './routes/_site/taisykles/index'
 import { Route as SiteTaisyklesBenchrest25RouteImport } from './routes/_site/taisykles/benchrest25'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ForumForumasCategorySlugIndexRouteImport } from './routes/_forum/forumas/$categorySlug/index'
 import { Route as ForumForumasCategorySlugPostSlugRouteImport } from './routes/_forum/forumas/$categorySlug/$postSlug'
+import { Route as ForumForumasRedaguotiTemaPostIdRouteImport } from './routes/_forum/forumas/redaguoti-tema/$postId'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/_auth',
@@ -72,6 +74,11 @@ const ForumForumasIssaugotosRoute = ForumForumasIssaugotosRouteImport.update({
   path: '/forumas/issaugotos',
   getParentRoute: () => ForumRoute,
 } as any)
+const ForumForumasKurtiTemaRoute = ForumForumasKurtiTemaRouteImport.update({
+  id: '/forumas/kurti-tema',
+  path: '/forumas/kurti-tema',
+  getParentRoute: () => ForumRoute,
+} as any)
 const SiteTaisyklesIndexRoute = SiteTaisyklesIndexRouteImport.update({
   id: '/taisykles/',
   path: '/taisykles/',
@@ -100,6 +107,12 @@ const ForumForumasCategorySlugPostSlugRoute =
     path: '/forumas/$categorySlug/$postSlug',
     getParentRoute: () => ForumRoute,
   } as any)
+const ForumForumasRedaguotiTemaPostIdRoute =
+  ForumForumasRedaguotiTemaPostIdRouteImport.update({
+    id: '/forumas/redaguoti-tema/$postId',
+    path: '/forumas/redaguoti-tema/$postId',
+    getParentRoute: () => ForumRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
@@ -108,11 +121,13 @@ export interface FileRoutesByFullPath {
   '/kontaktai': typeof SiteKontaktaiRoute
   '/nuotraukos': typeof SiteNuotraukosRoute
   '/forumas/issaugotos': typeof ForumForumasIssaugotosRoute
+  '/forumas/kurti-tema': typeof ForumForumasKurtiTemaRoute
   '/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/forumas/': typeof ForumForumasIndexRoute
   '/taisykles/': typeof SiteTaisyklesIndexRoute
   '/forumas/$categorySlug/$postSlug': typeof ForumForumasCategorySlugPostSlugRoute
+  '/forumas/redaguoti-tema/$postId': typeof ForumForumasRedaguotiTemaPostIdRoute
   '/forumas/$categorySlug/': typeof ForumForumasCategorySlugIndexRoute
 }
 export interface FileRoutesByTo {
@@ -122,11 +137,13 @@ export interface FileRoutesByTo {
   '/kontaktai': typeof SiteKontaktaiRoute
   '/nuotraukos': typeof SiteNuotraukosRoute
   '/forumas/issaugotos': typeof ForumForumasIssaugotosRoute
+  '/forumas/kurti-tema': typeof ForumForumasKurtiTemaRoute
   '/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/forumas': typeof ForumForumasIndexRoute
   '/taisykles': typeof SiteTaisyklesIndexRoute
   '/forumas/$categorySlug/$postSlug': typeof ForumForumasCategorySlugPostSlugRoute
+  '/forumas/redaguoti-tema/$postId': typeof ForumForumasRedaguotiTemaPostIdRoute
   '/forumas/$categorySlug': typeof ForumForumasCategorySlugIndexRoute
 }
 export interface FileRoutesById {
@@ -140,11 +157,13 @@ export interface FileRoutesById {
   '/_site/nuotraukos': typeof SiteNuotraukosRoute
   '/_site/': typeof SiteIndexRoute
   '/_forum/forumas/issaugotos': typeof ForumForumasIssaugotosRoute
+  '/_forum/forumas/kurti-tema': typeof ForumForumasKurtiTemaRoute
   '/_site/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/_forum/forumas/': typeof ForumForumasIndexRoute
   '/_site/taisykles/': typeof SiteTaisyklesIndexRoute
   '/_forum/forumas/$categorySlug/$postSlug': typeof ForumForumasCategorySlugPostSlugRoute
+  '/_forum/forumas/redaguoti-tema/$postId': typeof ForumForumasRedaguotiTemaPostIdRoute
   '/_forum/forumas/$categorySlug/': typeof ForumForumasCategorySlugIndexRoute
 }
 export interface FileRouteTypes {
@@ -156,11 +175,13 @@ export interface FileRouteTypes {
     | '/kontaktai'
     | '/nuotraukos'
     | '/forumas/issaugotos'
+    | '/forumas/kurti-tema'
     | '/taisykles/benchrest25'
     | '/api/auth/$'
     | '/forumas/'
     | '/taisykles/'
     | '/forumas/$categorySlug/$postSlug'
+    | '/forumas/redaguoti-tema/$postId'
     | '/forumas/$categorySlug/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -170,11 +191,13 @@ export interface FileRouteTypes {
     | '/kontaktai'
     | '/nuotraukos'
     | '/forumas/issaugotos'
+    | '/forumas/kurti-tema'
     | '/taisykles/benchrest25'
     | '/api/auth/$'
     | '/forumas'
     | '/taisykles'
     | '/forumas/$categorySlug/$postSlug'
+    | '/forumas/redaguoti-tema/$postId'
     | '/forumas/$categorySlug'
   id:
     | '__root__'
@@ -187,11 +210,13 @@ export interface FileRouteTypes {
     | '/_site/nuotraukos'
     | '/_site/'
     | '/_forum/forumas/issaugotos'
+    | '/_forum/forumas/kurti-tema'
     | '/_site/taisykles/benchrest25'
     | '/api/auth/$'
     | '/_forum/forumas/'
     | '/_site/taisykles/'
     | '/_forum/forumas/$categorySlug/$postSlug'
+    | '/_forum/forumas/redaguoti-tema/$postId'
     | '/_forum/forumas/$categorySlug/'
   fileRoutesById: FileRoutesById
 }
@@ -274,6 +299,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ForumForumasIssaugotosRouteImport
       parentRoute: typeof ForumRoute
     }
+    '/_forum/forumas/kurti-tema': {
+      id: '/_forum/forumas/kurti-tema'
+      path: '/forumas/kurti-tema'
+      fullPath: '/forumas/kurti-tema'
+      preLoaderRoute: typeof ForumForumasKurtiTemaRouteImport
+      parentRoute: typeof ForumRoute
+    }
     '/_site/taisykles/': {
       id: '/_site/taisykles/'
       path: '/taisykles'
@@ -309,6 +341,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ForumForumasCategorySlugPostSlugRouteImport
       parentRoute: typeof ForumRoute
     }
+    '/_forum/forumas/redaguoti-tema/$postId': {
+      id: '/_forum/forumas/redaguoti-tema/$postId'
+      path: '/forumas/redaguoti-tema/$postId'
+      fullPath: '/forumas/redaguoti-tema/$postId'
+      preLoaderRoute: typeof ForumForumasRedaguotiTemaPostIdRouteImport
+      parentRoute: typeof ForumRoute
+    }
   }
 }
 
@@ -326,15 +365,19 @@ const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
 interface ForumRouteChildren {
   ForumForumasIssaugotosRoute: typeof ForumForumasIssaugotosRoute
+  ForumForumasKurtiTemaRoute: typeof ForumForumasKurtiTemaRoute
   ForumForumasIndexRoute: typeof ForumForumasIndexRoute
   ForumForumasCategorySlugPostSlugRoute: typeof ForumForumasCategorySlugPostSlugRoute
+  ForumForumasRedaguotiTemaPostIdRoute: typeof ForumForumasRedaguotiTemaPostIdRoute
   ForumForumasCategorySlugIndexRoute: typeof ForumForumasCategorySlugIndexRoute
 }
 
 const ForumRouteChildren: ForumRouteChildren = {
   ForumForumasIssaugotosRoute: ForumForumasIssaugotosRoute,
+  ForumForumasKurtiTemaRoute: ForumForumasKurtiTemaRoute,
   ForumForumasIndexRoute: ForumForumasIndexRoute,
   ForumForumasCategorySlugPostSlugRoute: ForumForumasCategorySlugPostSlugRoute,
+  ForumForumasRedaguotiTemaPostIdRoute: ForumForumasRedaguotiTemaPostIdRoute,
   ForumForumasCategorySlugIndexRoute: ForumForumasCategorySlugIndexRoute,
 }
 

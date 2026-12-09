@@ -30,14 +30,16 @@ export function ForumListing({
             {description ?? selectedCategory?.description}
           </p>
         </div>
-        <Button
-          size="lg"
-          nativeButton={false}
-          render={<Link to="/forumas" />}
-          className="w-fit"
-        >
-          Kurti temą
-        </Button>
+        {canBookmark && (
+          <Button
+            size="lg"
+            nativeButton={false}
+            render={<Link to="/forumas/kurti-tema" />}
+            className="w-fit"
+          >
+            Kurti temą
+          </Button>
+        )}
       </div>
       <div className="flex flex-col max-md:space-y-4 md:flex-row md:space-x-8">
         <div className="w-full shrink-0 md:w-48">
