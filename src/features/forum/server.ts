@@ -1,10 +1,12 @@
 import { auth } from "#/lib/auth"
 import { db } from "#/lib/db"
-import { bookmark, category, post, user } from "#/lib/db/schema"
+import { bookmark, category, comment, post, user } from "#/lib/db/schema"
+import { sanitizeRichText } from "#/lib/sanitize"
 import { createServerFn } from "@tanstack/react-start"
 import { getRequestHeaders } from "@tanstack/react-start/server"
-import { and, desc, eq } from "drizzle-orm"
+import { and, asc, desc, eq } from "drizzle-orm"
 import * as z from "zod"
+import { createCommentSchema } from "./schemas"
 
 export const getForumCategories = createServerFn({ method: "GET" }).handler(
   async () => {
@@ -77,6 +79,70 @@ export const getForumPosts = createServerFn({ method: "GET" })
         isBookmarked: bookmarkedIds.has(p.id),
         canDelete: Boolean(userId) && (p.author.id === userId || isAdmin),
       })),
+    }
+  })
+
+export const getForumPost = createServerFn({ method: "GET" })
+  .validator(
+    z.object({
+      categorySlug: z.string(),
+      postSlug: z.string(),
+    }),
+  )
+  .handler(async ({ data }) => {
+    const result = await db
+      .select({
+        id: post.id,
+        title: post.title,
+        slug: post.slug,
+        content: post.content,
+        createdAt: post.createdAt,
+        updatedAt: post.updatedAt,
+        author: {
+          id: user.id,
+          name: user.name,
+          slug: user.slug,
+          image: user.image,
+        },
+        category: {
+          id: category.id,
+          title: category.title,
+          slug: category.slug,
+        },
+      })
+      .from(post)
+      .innerJoin(category, eq(post.categoryId, category.id))
+      .innerJoin(user, eq(post.authorId, user.id))
+      .where(
+        and(eq(category.slug, data.categorySlug), eq(post.slug, data.postSlug)),
+      )
+      .limit(1)
+
+    const existing = result.at(0)
+
+    if (!existing) {
+      return null
+    }
+
+    const session = await auth.api.getSession({ headers: getRequestHeaders() })
+    const userId = session?.user.id
+    const isAdmin = session?.user.role === "ADMIN"
+
+    const bookmarked = userId
+      ? await db.query.bookmark.findFirst({
+          where: and(
+            eq(bookmark.postId, existing.id),
+            eq(bookmark.userId, userId),
+          ),
+        })
+      : undefined
+
+    return {
+      ...existing,
+      content: sanitizeRichText(existing.content),
+      isBookmarked: Boolean(bookmarked),
+      canBookmark: Boolean(session),
+      canDelete: Boolean(userId) && (existing.author.id === userId || isAdmin),
     }
   })
 
@@ -179,6 +245,95 @@ export const deletePost = createServerFn({ method: "POST" })
     }
 
     await db.delete(post).where(eq(post.id, data.postId))
+
+    return { ok: true }
+  })
+
+export const getPostComments = createServerFn({ method: "GET" })
+  .validator(z.object({ postId: z.string() }))
+  .handler(async ({ data }) => {
+    const session = await auth.api.getSession({ headers: getRequestHeaders() })
+
+    const userId = session?.user.id
+    const isAdmin = session?.user.role === "ADMIN"
+
+    const comments = await db
+      .select({
+        id: comment.id,
+        content: comment.content,
+        createdAt: comment.createdAt,
+        author: {
+          id: user.id,
+          name: user.name,
+          slug: user.slug,
+          image: user.image,
+        },
+      })
+      .from(comment)
+      .innerJoin(user, eq(comment.authorId, user.id))
+      .where(eq(comment.postId, data.postId))
+      .orderBy(asc(comment.createdAt))
+
+    return {
+      canComment: Boolean(session),
+      comments: comments.map((c) => ({
+        ...c,
+        canDelete: Boolean(userId) && (c.author.id === userId || isAdmin),
+      })),
+    }
+  })
+
+export const createComment = createServerFn({ method: "POST" })
+  .validator(createCommentSchema)
+  .handler(async ({ data }) => {
+    const session = await auth.api.getSession({ headers: getRequestHeaders() })
+
+    if (!session) {
+      throw new Error("Unauthorized")
+    }
+
+    const existingPost = await db.query.post.findFirst({
+      where: eq(post.id, data.postId),
+    })
+
+    if (!existingPost) {
+      throw new Error("Tema nerasta")
+    }
+
+    await db.insert(comment).values({
+      postId: data.postId,
+      authorId: session.user.id,
+      content: data.content,
+    })
+
+    return { ok: true }
+  })
+
+export const deleteComment = createServerFn({ method: "POST" })
+  .validator(z.object({ commentId: z.string() }))
+  .handler(async ({ data }) => {
+    const session = await auth.api.getSession({ headers: getRequestHeaders() })
+
+    if (!session) {
+      throw new Error("Unauthorized")
+    }
+
+    const existing = await db.query.comment.findFirst({
+      where: eq(comment.id, data.commentId),
+    })
+
+    if (!existing) {
+      throw new Error("Komentaras nerastas")
+    }
+
+    const canDelete =
+      existing.authorId === session.user.id || session.user.role === "ADMIN"
+
+    if (!canDelete) {
+      throw new Error("Neturite prieigos trinti šio komentaro")
+    }
+
+    await db.delete(comment).where(eq(comment.id, data.commentId))
 
     return { ok: true }
   })

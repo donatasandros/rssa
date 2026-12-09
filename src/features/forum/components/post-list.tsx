@@ -22,7 +22,11 @@ export function PostList({ posts, canBookmark }: PostListProps) {
               <div className="flex justify-between">
                 <div className="space-y-0.5">
                   <Link
-                    to="/forumas"
+                    to="/forumas/$categorySlug/$postSlug"
+                    params={{
+                      categorySlug: post.category.slug,
+                      postSlug: post.slug,
+                    }}
                     className="line-clamp-1 text-lg font-medium hover:underline"
                   >
                     {post.title}

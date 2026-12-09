@@ -19,9 +19,10 @@ import { Spinner } from "#/components/ui/spinner"
 
 type DeletePostButtonProps = {
   postId: string
+  onDeleted?: () => void
 }
 
-export function DeletePostButton({ postId }: DeletePostButtonProps) {
+export function DeletePostButton({ postId, onDeleted }: DeletePostButtonProps) {
   const router = useRouter()
   const [isPending, startTransition] = React.useTransition()
 
@@ -30,6 +31,7 @@ export function DeletePostButton({ postId }: DeletePostButtonProps) {
       try {
         await deletePost({ data: { postId } })
         await router.invalidate()
+        onDeleted?.()
 
         toast.add({
           type: "success",

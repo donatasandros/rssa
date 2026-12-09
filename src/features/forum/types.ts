@@ -1,4 +1,4 @@
-import type { user, category, post } from "#/lib/db/schema"
+import type { comment, user, category, post } from "#/lib/db/schema"
 
 export type Post = typeof post.$inferSelect
 
@@ -13,3 +13,11 @@ export type PostWithAuthorAndCategory = Pick<
 }
 
 export type Category = typeof category.$inferSelect
+
+export type CommentWithAuthor = Pick<
+  typeof comment.$inferSelect,
+  "id" | "content" | "createdAt"
+> & {
+  canDelete: boolean
+  author: Pick<typeof user.$inferSelect, "id" | "name" | "slug" | "image">
+}

@@ -2,7 +2,7 @@ import { ForumListing } from "#/features/forum/components/forum-listing"
 import { getForumPosts } from "#/features/forum/server"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 
-export const Route = createFileRoute("/_forum/forumas/$categorySlug")({
+export const Route = createFileRoute("/_forum/forumas/$categorySlug/")({
   loader: async ({ params }) => {
     const data = await getForumPosts({
       data: { categorySlug: params.categorySlug },

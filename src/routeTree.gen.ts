@@ -18,11 +18,12 @@ import { Route as SiteIndexRouteImport } from './routes/_site/index'
 import { Route as SiteKontaktaiRouteImport } from './routes/_site/kontaktai'
 import { Route as SiteNuotraukosRouteImport } from './routes/_site/nuotraukos'
 import { Route as ForumForumasIndexRouteImport } from './routes/_forum/forumas/index'
-import { Route as ForumForumasCategorySlugRouteImport } from './routes/_forum/forumas/$categorySlug'
 import { Route as ForumForumasIssaugotosRouteImport } from './routes/_forum/forumas/issaugotos'
 import { Route as SiteTaisyklesIndexRouteImport } from './routes/_site/taisykles/index'
 import { Route as SiteTaisyklesBenchrest25RouteImport } from './routes/_site/taisykles/benchrest25'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ForumForumasCategorySlugIndexRouteImport } from './routes/_forum/forumas/$categorySlug/index'
+import { Route as ForumForumasCategorySlugPostSlugRouteImport } from './routes/_forum/forumas/$categorySlug/$postSlug'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/_auth',
@@ -66,12 +67,6 @@ const ForumForumasIndexRoute = ForumForumasIndexRouteImport.update({
   path: '/forumas/',
   getParentRoute: () => ForumRoute,
 } as any)
-const ForumForumasCategorySlugRoute =
-  ForumForumasCategorySlugRouteImport.update({
-    id: '/forumas/$categorySlug',
-    path: '/forumas/$categorySlug',
-    getParentRoute: () => ForumRoute,
-  } as any)
 const ForumForumasIssaugotosRoute = ForumForumasIssaugotosRouteImport.update({
   id: '/forumas/issaugotos',
   path: '/forumas/issaugotos',
@@ -93,6 +88,18 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForumForumasCategorySlugIndexRoute =
+  ForumForumasCategorySlugIndexRouteImport.update({
+    id: '/forumas/$categorySlug/',
+    path: '/forumas/$categorySlug/',
+    getParentRoute: () => ForumRoute,
+  } as any)
+const ForumForumasCategorySlugPostSlugRoute =
+  ForumForumasCategorySlugPostSlugRouteImport.update({
+    id: '/forumas/$categorySlug/$postSlug',
+    path: '/forumas/$categorySlug/$postSlug',
+    getParentRoute: () => ForumRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
@@ -100,12 +107,13 @@ export interface FileRoutesByFullPath {
   '/registracija': typeof AuthRegistracijaRoute
   '/kontaktai': typeof SiteKontaktaiRoute
   '/nuotraukos': typeof SiteNuotraukosRoute
-  '/forumas/$categorySlug': typeof ForumForumasCategorySlugRoute
   '/forumas/issaugotos': typeof ForumForumasIssaugotosRoute
   '/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/forumas/': typeof ForumForumasIndexRoute
   '/taisykles/': typeof SiteTaisyklesIndexRoute
+  '/forumas/$categorySlug/$postSlug': typeof ForumForumasCategorySlugPostSlugRoute
+  '/forumas/$categorySlug/': typeof ForumForumasCategorySlugIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof SiteIndexRoute
@@ -113,12 +121,13 @@ export interface FileRoutesByTo {
   '/registracija': typeof AuthRegistracijaRoute
   '/kontaktai': typeof SiteKontaktaiRoute
   '/nuotraukos': typeof SiteNuotraukosRoute
-  '/forumas/$categorySlug': typeof ForumForumasCategorySlugRoute
   '/forumas/issaugotos': typeof ForumForumasIssaugotosRoute
   '/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/forumas': typeof ForumForumasIndexRoute
   '/taisykles': typeof SiteTaisyklesIndexRoute
+  '/forumas/$categorySlug/$postSlug': typeof ForumForumasCategorySlugPostSlugRoute
+  '/forumas/$categorySlug': typeof ForumForumasCategorySlugIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -130,12 +139,13 @@ export interface FileRoutesById {
   '/_site/kontaktai': typeof SiteKontaktaiRoute
   '/_site/nuotraukos': typeof SiteNuotraukosRoute
   '/_site/': typeof SiteIndexRoute
-  '/_forum/forumas/$categorySlug': typeof ForumForumasCategorySlugRoute
   '/_forum/forumas/issaugotos': typeof ForumForumasIssaugotosRoute
   '/_site/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/_forum/forumas/': typeof ForumForumasIndexRoute
   '/_site/taisykles/': typeof SiteTaisyklesIndexRoute
+  '/_forum/forumas/$categorySlug/$postSlug': typeof ForumForumasCategorySlugPostSlugRoute
+  '/_forum/forumas/$categorySlug/': typeof ForumForumasCategorySlugIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -145,12 +155,13 @@ export interface FileRouteTypes {
     | '/registracija'
     | '/kontaktai'
     | '/nuotraukos'
-    | '/forumas/$categorySlug'
     | '/forumas/issaugotos'
     | '/taisykles/benchrest25'
     | '/api/auth/$'
     | '/forumas/'
     | '/taisykles/'
+    | '/forumas/$categorySlug/$postSlug'
+    | '/forumas/$categorySlug/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -158,12 +169,13 @@ export interface FileRouteTypes {
     | '/registracija'
     | '/kontaktai'
     | '/nuotraukos'
-    | '/forumas/$categorySlug'
     | '/forumas/issaugotos'
     | '/taisykles/benchrest25'
     | '/api/auth/$'
     | '/forumas'
     | '/taisykles'
+    | '/forumas/$categorySlug/$postSlug'
+    | '/forumas/$categorySlug'
   id:
     | '__root__'
     | '/_auth'
@@ -174,12 +186,13 @@ export interface FileRouteTypes {
     | '/_site/kontaktai'
     | '/_site/nuotraukos'
     | '/_site/'
-    | '/_forum/forumas/$categorySlug'
     | '/_forum/forumas/issaugotos'
     | '/_site/taisykles/benchrest25'
     | '/api/auth/$'
     | '/_forum/forumas/'
     | '/_site/taisykles/'
+    | '/_forum/forumas/$categorySlug/$postSlug'
+    | '/_forum/forumas/$categorySlug/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -254,13 +267,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ForumForumasIndexRouteImport
       parentRoute: typeof ForumRoute
     }
-    '/_forum/forumas/$categorySlug': {
-      id: '/_forum/forumas/$categorySlug'
-      path: '/forumas/$categorySlug'
-      fullPath: '/forumas/$categorySlug'
-      preLoaderRoute: typeof ForumForumasCategorySlugRouteImport
-      parentRoute: typeof ForumRoute
-    }
     '/_forum/forumas/issaugotos': {
       id: '/_forum/forumas/issaugotos'
       path: '/forumas/issaugotos'
@@ -289,6 +295,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_forum/forumas/$categorySlug/': {
+      id: '/_forum/forumas/$categorySlug/'
+      path: '/forumas/$categorySlug'
+      fullPath: '/forumas/$categorySlug/'
+      preLoaderRoute: typeof ForumForumasCategorySlugIndexRouteImport
+      parentRoute: typeof ForumRoute
+    }
+    '/_forum/forumas/$categorySlug/$postSlug': {
+      id: '/_forum/forumas/$categorySlug/$postSlug'
+      path: '/forumas/$categorySlug/$postSlug'
+      fullPath: '/forumas/$categorySlug/$postSlug'
+      preLoaderRoute: typeof ForumForumasCategorySlugPostSlugRouteImport
+      parentRoute: typeof ForumRoute
+    }
   }
 }
 
@@ -305,15 +325,17 @@ const AuthRouteChildren: AuthRouteChildren = {
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
 interface ForumRouteChildren {
-  ForumForumasCategorySlugRoute: typeof ForumForumasCategorySlugRoute
   ForumForumasIssaugotosRoute: typeof ForumForumasIssaugotosRoute
   ForumForumasIndexRoute: typeof ForumForumasIndexRoute
+  ForumForumasCategorySlugPostSlugRoute: typeof ForumForumasCategorySlugPostSlugRoute
+  ForumForumasCategorySlugIndexRoute: typeof ForumForumasCategorySlugIndexRoute
 }
 
 const ForumRouteChildren: ForumRouteChildren = {
-  ForumForumasCategorySlugRoute: ForumForumasCategorySlugRoute,
   ForumForumasIssaugotosRoute: ForumForumasIssaugotosRoute,
   ForumForumasIndexRoute: ForumForumasIndexRoute,
+  ForumForumasCategorySlugPostSlugRoute: ForumForumasCategorySlugPostSlugRoute,
+  ForumForumasCategorySlugIndexRoute: ForumForumasCategorySlugIndexRoute,
 }
 
 const ForumRouteWithChildren = ForumRoute._addFileChildren(ForumRouteChildren)

@@ -39,7 +39,7 @@ export function ForumListing({
           Kurti temą
         </Button>
       </div>
-      <div className="flex flex-col max-md:space-y-4 md:flex-row md:space-x-16">
+      <div className="flex flex-col max-md:space-y-4 md:flex-row md:space-x-8">
         <div className="w-full shrink-0 md:w-48">
           <CategoryList />
         </div>
