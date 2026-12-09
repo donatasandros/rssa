@@ -2,11 +2,10 @@ import { Card, CardContent } from "#/components/ui/card"
 import { Link } from "@tanstack/react-router"
 import type { PostWithAuthorAndCategory } from "../types"
 import { Badge } from "#/components/ui/badge"
-import { Button } from "#/components/ui/button"
-import { TrashIcon } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "#/components/ui/avatar"
 import { relativeDate } from "#/lib/date"
 import { BookmarkButton } from "./bookmark-button"
+import { DeletePostButton } from "./delete-post-button"
 
 type PostListProps = {
   posts: PostWithAuthorAndCategory[]
@@ -39,9 +38,7 @@ export function PostList({ posts, canBookmark }: PostListProps) {
                       postId={post.id}
                     />
                   )}
-                  <Button size="icon" variant="destructive">
-                    <TrashIcon />
-                  </Button>
+                  {post.canDelete && <DeletePostButton postId={post.id} />}
                 </div>
               </div>
               <div className="flex gap-2">

@@ -23,7 +23,7 @@ function RouteComponent() {
       posts={posts}
       selectedCategory={null}
       title="Išsaugotos temos"
-      description="Temos, kurias išsaugojote vėliau perskaityti."
+      description="Jūsų išsaugotos temos"
       canBookmark={true}
     />
   )

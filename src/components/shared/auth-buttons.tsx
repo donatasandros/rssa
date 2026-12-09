@@ -1,5 +1,5 @@
 import { authClient } from "#/lib/auth-client"
-import { Link } from "@tanstack/react-router"
+import { Link, useRouter } from "@tanstack/react-router"
 import { Button } from "../ui/button"
 import { Skeleton } from "../ui/skeleton"
 import {
@@ -15,6 +15,12 @@ import { LogOutIcon, SettingsIcon, UserIcon } from "lucide-react"
 
 export function AuthButtons() {
   const { data: session, isPending } = authClient.useSession()
+  const router = useRouter()
+
+  async function handleSignOut() {
+    await authClient.signOut()
+    await router.invalidate()
+  }
 
   if (isPending) {
     return (
@@ -81,10 +87,7 @@ export function AuthButtons() {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem
-            variant="destructive"
-            onClick={() => authClient.signOut()}
-          >
+          <DropdownMenuItem variant="destructive" onClick={handleSignOut}>
             <LogOutIcon />
             Atsijungti
           </DropdownMenuItem>

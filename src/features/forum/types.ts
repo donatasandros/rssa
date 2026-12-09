@@ -7,6 +7,7 @@ export type PostWithAuthorAndCategory = Pick<
   "id" | "title" | "slug" | "createdAt"
 > & {
   isBookmarked: boolean
+  canDelete: boolean
   author: Pick<typeof user.$inferSelect, "id" | "name" | "image" | "slug">
   category: Pick<typeof category.$inferSelect, "id" | "title" | "slug">
 }

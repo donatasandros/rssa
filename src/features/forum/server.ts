@@ -55,6 +55,9 @@ export const getForumPosts = createServerFn({ method: "GET" })
 
     const session = await auth.api.getSession({ headers: getRequestHeaders() })
 
+    const userId = session?.user.id
+    const isAdmin = session?.user.role === "ADMIN"
+
     const bookmarkedIds = session
       ? new Set(
           (
@@ -72,6 +75,7 @@ export const getForumPosts = createServerFn({ method: "GET" })
       posts: posts.map((p) => ({
         ...p,
         isBookmarked: bookmarkedIds.has(p.id),
+        canDelete: Boolean(userId) && (p.author.id === userId || isAdmin),
       })),
     }
   })
@@ -114,6 +118,8 @@ export const getBookmarkedForumPosts = createServerFn({
     posts: posts.map((p) => ({
       ...p,
       isBookmarked: true,
+      canDelete:
+        p.author.id === session.user.id || session.user.role === "ADMIN",
     })),
   }
 })
@@ -146,4 +152,33 @@ export const toggleBookmark = createServerFn({ method: "POST" })
     })
 
     return { bookmarked: true }
+  })
+
+export const deletePost = createServerFn({ method: "POST" })
+  .validator(z.object({ postId: z.string() }))
+  .handler(async ({ data }) => {
+    const session = await auth.api.getSession({ headers: getRequestHeaders() })
+
+    if (!session) {
+      throw new Error("Unauthorized")
+    }
+
+    const existing = await db.query.post.findFirst({
+      where: eq(post.id, data.postId),
+    })
+
+    if (!existing) {
+      throw new Error("Tema nerasta")
+    }
+
+    const canDelete =
+      existing.authorId === session.user.id || session.user.role === "ADMIN"
+
+    if (!canDelete) {
+      throw new Error("Neturite prieigos trinti šios temos")
+    }
+
+    await db.delete(post).where(eq(post.id, data.postId))
+
+    return { ok: true }
   })
