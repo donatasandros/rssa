@@ -58,6 +58,7 @@ export function DeletePostButton({ postId, onDeleted }: DeletePostButtonProps) {
             variant="destructive"
             disabled={isPending}
             aria-label="Ištrinti temą"
+            className="bg-transparent"
           />
         }
       >
