@@ -36,7 +36,11 @@ export function ProfileEditForm({
   const avatarSrc =
     currentImage && currentImage !== "/defaultProfile.jpg" ? currentImage : null
   const adapter = React.useMemo(
-    () => s3Adapter({ endpoint: "/api/upload" }),
+    () =>
+      s3Adapter({
+        endpoint: "/api/upload",
+        headers: { "x-upload-purpose": "avatar" },
+      }),
     [],
   )
 

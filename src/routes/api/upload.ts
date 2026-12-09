@@ -7,7 +7,7 @@ import {
 } from "@uploadcn/server"
 import { auth } from "#/lib/auth"
 import { db } from "#/lib/db"
-import { image } from "#/lib/db/schema"
+import { image, user } from "#/lib/db/schema"
 import { env } from "#/lib/env"
 import { normalizeImage } from "#/lib/image-processing"
 import {
@@ -41,13 +41,18 @@ function buildUploadRoute() {
         throw new UploadRouteError("Unauthorized", 401)
       }
 
-      if (session.user.role !== "ADMIN") {
+      const purpose =
+        request.headers.get("x-upload-purpose") === "avatar"
+          ? "avatar"
+          : "gallery"
+
+      if (purpose === "gallery" && session.user.role !== "ADMIN") {
         throw new UploadRouteError("Forbidden", 403)
       }
 
-      return { userId: session.user.id }
+      return { userId: session.user.id, purpose }
     },
-    async onUploadComplete({ key, file }) {
+    async onUploadComplete({ key, file, auth: authData }) {
       const original = await getStorageObject(key)
 
       let normalized
@@ -71,12 +76,19 @@ function buildUploadRoute() {
           contentType: normalized.contentType,
         })
 
-        const existing = await db.query.image.findFirst({
-          where: eq(image.url, publicUrl),
-        })
+        if (authData.purpose === "avatar") {
+          await db
+            .update(user)
+            .set({ image: publicUrl })
+            .where(eq(user.id, authData.userId))
+        } else {
+          const existing = await db.query.image.findFirst({
+            where: eq(image.url, publicUrl),
+          })
 
-        if (!existing) {
-          await db.insert(image).values({ url: publicUrl })
+          if (!existing) {
+            await db.insert(image).values({ url: publicUrl })
+          }
         }
       } catch {
         await deleteStorageObject(key).catch(() => {})
