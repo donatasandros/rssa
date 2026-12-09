@@ -7,18 +7,27 @@ import { PostList } from "./post-list"
 type ForumListingProps = {
   posts: PostWithAuthorAndCategory[]
   selectedCategory: Category | null
+  title?: string
+  description?: string
+  canBookmark: boolean
 }
 
-export function ForumListing({ posts, selectedCategory }: ForumListingProps) {
+export function ForumListing({
+  posts,
+  selectedCategory,
+  title,
+  description,
+  canBookmark,
+}: ForumListingProps) {
   return (
     <div>
       <div className="mb-6 flex flex-col justify-between border-b pb-4 md:mb-8 md:flex-row md:items-end">
         <div className="max-md:mb-4">
           <h1 className="mb-1 text-3xl font-semibold">
-            {selectedCategory?.title ?? "Forumas"}
+            {title ?? selectedCategory?.title}
           </h1>
           <p className="text-muted-foreground">
-            {selectedCategory?.description ?? "Pagrindinis forumas"}
+            {description ?? selectedCategory?.description}
           </p>
         </div>
         <Button
@@ -35,7 +44,7 @@ export function ForumListing({ posts, selectedCategory }: ForumListingProps) {
           <CategoryList />
         </div>
         <div className="min-w-0 flex-1">
-          <PostList posts={posts} />
+          <PostList posts={posts} canBookmark={canBookmark} />
         </div>
       </div>
     </div>

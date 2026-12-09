@@ -19,6 +19,7 @@ import { Route as SiteKontaktaiRouteImport } from './routes/_site/kontaktai'
 import { Route as SiteNuotraukosRouteImport } from './routes/_site/nuotraukos'
 import { Route as ForumForumasIndexRouteImport } from './routes/_forum/forumas/index'
 import { Route as ForumForumasCategorySlugRouteImport } from './routes/_forum/forumas/$categorySlug'
+import { Route as ForumForumasIssaugotosRouteImport } from './routes/_forum/forumas/issaugotos'
 import { Route as SiteTaisyklesIndexRouteImport } from './routes/_site/taisykles/index'
 import { Route as SiteTaisyklesBenchrest25RouteImport } from './routes/_site/taisykles/benchrest25'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
@@ -71,6 +72,11 @@ const ForumForumasCategorySlugRoute =
     path: '/forumas/$categorySlug',
     getParentRoute: () => ForumRoute,
   } as any)
+const ForumForumasIssaugotosRoute = ForumForumasIssaugotosRouteImport.update({
+  id: '/forumas/issaugotos',
+  path: '/forumas/issaugotos',
+  getParentRoute: () => ForumRoute,
+} as any)
 const SiteTaisyklesIndexRoute = SiteTaisyklesIndexRouteImport.update({
   id: '/taisykles/',
   path: '/taisykles/',
@@ -95,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/kontaktai': typeof SiteKontaktaiRoute
   '/nuotraukos': typeof SiteNuotraukosRoute
   '/forumas/$categorySlug': typeof ForumForumasCategorySlugRoute
+  '/forumas/issaugotos': typeof ForumForumasIssaugotosRoute
   '/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/forumas/': typeof ForumForumasIndexRoute
@@ -107,6 +114,7 @@ export interface FileRoutesByTo {
   '/kontaktai': typeof SiteKontaktaiRoute
   '/nuotraukos': typeof SiteNuotraukosRoute
   '/forumas/$categorySlug': typeof ForumForumasCategorySlugRoute
+  '/forumas/issaugotos': typeof ForumForumasIssaugotosRoute
   '/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/forumas': typeof ForumForumasIndexRoute
@@ -123,6 +131,7 @@ export interface FileRoutesById {
   '/_site/nuotraukos': typeof SiteNuotraukosRoute
   '/_site/': typeof SiteIndexRoute
   '/_forum/forumas/$categorySlug': typeof ForumForumasCategorySlugRoute
+  '/_forum/forumas/issaugotos': typeof ForumForumasIssaugotosRoute
   '/_site/taisykles/benchrest25': typeof SiteTaisyklesBenchrest25Route
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/_forum/forumas/': typeof ForumForumasIndexRoute
@@ -137,6 +146,7 @@ export interface FileRouteTypes {
     | '/kontaktai'
     | '/nuotraukos'
     | '/forumas/$categorySlug'
+    | '/forumas/issaugotos'
     | '/taisykles/benchrest25'
     | '/api/auth/$'
     | '/forumas/'
@@ -149,6 +159,7 @@ export interface FileRouteTypes {
     | '/kontaktai'
     | '/nuotraukos'
     | '/forumas/$categorySlug'
+    | '/forumas/issaugotos'
     | '/taisykles/benchrest25'
     | '/api/auth/$'
     | '/forumas'
@@ -164,6 +175,7 @@ export interface FileRouteTypes {
     | '/_site/nuotraukos'
     | '/_site/'
     | '/_forum/forumas/$categorySlug'
+    | '/_forum/forumas/issaugotos'
     | '/_site/taisykles/benchrest25'
     | '/api/auth/$'
     | '/_forum/forumas/'
@@ -249,6 +261,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ForumForumasCategorySlugRouteImport
       parentRoute: typeof ForumRoute
     }
+    '/_forum/forumas/issaugotos': {
+      id: '/_forum/forumas/issaugotos'
+      path: '/forumas/issaugotos'
+      fullPath: '/forumas/issaugotos'
+      preLoaderRoute: typeof ForumForumasIssaugotosRouteImport
+      parentRoute: typeof ForumRoute
+    }
     '/_site/taisykles/': {
       id: '/_site/taisykles/'
       path: '/taisykles'
@@ -287,11 +306,13 @@ const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
 interface ForumRouteChildren {
   ForumForumasCategorySlugRoute: typeof ForumForumasCategorySlugRoute
+  ForumForumasIssaugotosRoute: typeof ForumForumasIssaugotosRoute
   ForumForumasIndexRoute: typeof ForumForumasIndexRoute
 }
 
 const ForumRouteChildren: ForumRouteChildren = {
   ForumForumasCategorySlugRoute: ForumForumasCategorySlugRoute,
+  ForumForumasIssaugotosRoute: ForumForumasIssaugotosRoute,
   ForumForumasIndexRoute: ForumForumasIndexRoute,
 }
 

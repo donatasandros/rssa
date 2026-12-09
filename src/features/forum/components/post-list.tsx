@@ -3,11 +3,17 @@ import { Link } from "@tanstack/react-router"
 import type { PostWithAuthorAndCategory } from "../types"
 import { Badge } from "#/components/ui/badge"
 import { Button } from "#/components/ui/button"
-import { BookmarkIcon, TrashIcon } from "lucide-react"
+import { TrashIcon } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "#/components/ui/avatar"
 import { relativeDate } from "#/lib/date"
+import { BookmarkButton } from "./bookmark-button"
 
-export function PostList({ posts }: { posts: PostWithAuthorAndCategory[] }) {
+type PostListProps = {
+  posts: PostWithAuthorAndCategory[]
+  canBookmark: boolean
+}
+
+export function PostList({ posts, canBookmark }: PostListProps) {
   return (
     <div className="space-y-4">
       {posts.map((post) => (
@@ -27,9 +33,12 @@ export function PostList({ posts }: { posts: PostWithAuthorAndCategory[] }) {
                   </div>
                 </div>
                 <div className="space-x-1">
-                  <Button size="icon" variant="ghost">
-                    <BookmarkIcon />
-                  </Button>
+                  {canBookmark && (
+                    <BookmarkButton
+                      isBookmarked={post.isBookmarked}
+                      postId={post.id}
+                    />
+                  )}
                   <Button size="icon" variant="destructive">
                     <TrashIcon />
                   </Button>

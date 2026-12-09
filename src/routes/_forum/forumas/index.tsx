@@ -14,7 +14,15 @@ export const Route = createFileRoute("/_forum/forumas/")({
 })
 
 function RouteComponent() {
-  const { posts } = Route.useLoaderData()
+  const { posts, canBookmark } = Route.useLoaderData()
 
-  return <ForumListing posts={posts} selectedCategory={null} />
+  return (
+    <ForumListing
+      posts={posts}
+      selectedCategory={null}
+      title="Forumas"
+      description="Pagrindinis forumas"
+      canBookmark={canBookmark}
+    />
+  )
 }

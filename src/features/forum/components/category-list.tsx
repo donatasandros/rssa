@@ -28,6 +28,18 @@ export function CategoryList() {
               Visos temos
             </NavigationMenuLink>
           </NavigationMenuItem>
+          <NavigationMenuItem className="shrink-0 md:w-full">
+            <NavigationMenuLink
+              render={<Link to="/forumas/issaugotos" />}
+              className={navigationMenuTriggerStyle({
+                className: `h-auto min-h-9 w-full justify-start text-left ${
+                  location.pathname === "/forumas/issaugotos" ? "bg-muted" : ""
+                }`,
+              })}
+            >
+              Išsaugotos temos
+            </NavigationMenuLink>
+          </NavigationMenuItem>
           {categories.map((category) => (
             <NavigationMenuItem
               key={category.slug}
