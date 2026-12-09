@@ -1,11 +1,12 @@
 import { auth } from "#/lib/auth"
 import { db } from "#/lib/db"
 import { category, comment, post, user } from "#/lib/db/schema"
+import { env } from "#/lib/env"
 import { createServerFn } from "@tanstack/react-start"
 import { getRequestHeaders } from "@tanstack/react-start/server"
 import { and, count, desc, eq, ne, sql } from "drizzle-orm"
 import * as z from "zod"
-import { profileNameSchema } from "./schemas"
+import { profileAvatarSchema, profileNameSchema } from "./schemas"
 import type { UserProfile } from "./types"
 
 export const getUserProfile = createServerFn({ method: "GET" })
@@ -89,6 +90,29 @@ export const updateProfile = createServerFn({ method: "POST" })
     await db
       .update(user)
       .set({ name: data.name })
+      .where(eq(user.id, session.user.id))
+
+    return { ok: true }
+  })
+
+export const updateProfileAvatar = createServerFn({ method: "POST" })
+  .validator(profileAvatarSchema)
+  .handler(async ({ data }) => {
+    const session = await auth.api.getSession({ headers: getRequestHeaders() })
+
+    if (!session) {
+      throw new Error("Unauthorized")
+    }
+
+    const publicUrl = env.S3_PUBLIC_URL.replace(/\/+$/, "")
+
+    if (data.image && publicUrl && !data.image.startsWith(`${publicUrl}/`)) {
+      throw new Error("Neteisinga nuotraukos nuoroda")
+    }
+
+    await db
+      .update(user)
+      .set({ image: data.image })
       .where(eq(user.id, session.user.id))
 
     return { ok: true }

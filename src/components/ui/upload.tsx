@@ -1030,7 +1030,6 @@ function UploadSlot({
 
   const add = (files: File[]) => {
     const file = files[0]
-
     if (!file || disabled) return
     if (accept && !matchesAccept(file, accept)) {
       setIssue(`${file.name} isn't an accepted file type`)

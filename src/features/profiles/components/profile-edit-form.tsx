@@ -1,3 +1,4 @@
+import { AvatarUpload } from "#/components/avatar-upload"
 import { Button } from "#/components/ui/button"
 import { DialogFooter } from "#/components/ui/dialog"
 import {
@@ -11,21 +12,63 @@ import { Input } from "#/components/ui/input"
 import { toast } from "#/components/ui/toast"
 import { useForm } from "@tanstack/react-form"
 import { useRouter } from "@tanstack/react-router"
+import { s3Adapter } from "@uploadcn/core"
+import type { StoredObject, UploadItem } from "@uploadcn/core"
+import * as React from "react"
 import { profileNameSchema } from "../schemas"
-import { updateProfile } from "../server"
+import { updateProfile, updateProfileAvatar } from "../server"
 
 type ProfileEditFormProps = {
   name: string
+  image: string | null
   onSuccess: () => void
   onCancel: () => void
 }
 
 export function ProfileEditForm({
   name,
+  image,
   onSuccess,
   onCancel,
 }: ProfileEditFormProps) {
   const router = useRouter()
+  const [currentImage, setCurrentImage] = React.useState(image)
+  const avatarSrc =
+    currentImage && currentImage !== "/defaultProfile.jpg" ? currentImage : null
+  const adapter = React.useMemo(
+    () => s3Adapter({ endpoint: "/api/upload" }),
+    [],
+  )
+
+  React.useEffect(() => {
+    setCurrentImage(image)
+  }, [image])
+
+  async function handleAvatarChange(item: UploadItem<StoredObject> | null) {
+    const nextImage = item?.result?.url ?? null
+
+    try {
+      await updateProfileAvatar({ data: { image: nextImage } })
+      setCurrentImage(nextImage)
+      await router.invalidate()
+
+      toast.add({
+        type: "success",
+        title: nextImage
+          ? "Profilio nuotrauka atnaujinta"
+          : "Profilio nuotrauka pašalinta",
+      })
+    } catch (error) {
+      toast.add({
+        type: "error",
+        title: "Įvyko klaida, bandant atnaujinti profilio nuotrauką",
+        description:
+          error instanceof Error
+            ? error.message
+            : "Pabandykite dar kartą vėliau arba susisiekite su mumis.",
+      })
+    }
+  }
 
   const form = useForm({
     defaultValues: { name },
@@ -46,7 +89,7 @@ export function ProfileEditForm({
       } catch (error) {
         toast.add({
           type: "error",
-          title: "Įvyko klaida, bandant  atnaujinti profilį",
+          title: "Įvyko klaida, bandant atnaujinti profilį",
           description:
             error instanceof Error
               ? error.message
@@ -65,6 +108,14 @@ export function ProfileEditForm({
       }}
       className="space-y-5"
     >
+      <AvatarUpload
+        adapter={adapter}
+        src={avatarSrc}
+        fallbackText={name}
+        onChange={(item) => {
+          void handleAvatarChange(item)
+        }}
+      />
       <FieldGroup>
         <form.Field name="name">
           {(field) => {

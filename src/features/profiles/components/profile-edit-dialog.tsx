@@ -13,9 +13,10 @@ import { ProfileEditForm } from "./profile-edit-form"
 
 type ProfileEditDialogProps = {
   name: string
+  image: string | null
 }
 
-export function ProfileEditDialog({ name }: ProfileEditDialogProps) {
+export function ProfileEditDialog({ name, image }: ProfileEditDialogProps) {
   const [open, setOpen] = React.useState(false)
 
   return (
@@ -34,6 +35,7 @@ export function ProfileEditDialog({ name }: ProfileEditDialogProps) {
         <ProfileEditForm
           key={name}
           name={name}
+          image={image}
           onSuccess={() => setOpen(false)}
           onCancel={() => setOpen(false)}
         />

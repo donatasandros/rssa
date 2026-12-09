@@ -78,7 +78,12 @@ function RouteComponent() {
             </p>
           </div>
         </div>
-        {profile.isOwnProfile && <ProfileEditDialog name={profile.user.name} />}
+        {profile.isOwnProfile && (
+          <ProfileEditDialog
+            name={profile.user.name}
+            image={profile.user.image}
+          />
+        )}
       </header>
       <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,1fr)_360px]">
         <section className="min-w-0">
