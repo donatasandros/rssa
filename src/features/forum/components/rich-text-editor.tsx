@@ -2,11 +2,15 @@ import * as React from "react"
 import { EditorContent, useEditor } from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit"
 import Placeholder from "@tiptap/extension-placeholder"
+import Image from "@tiptap/extension-image"
+import { s3Adapter } from "@uploadcn/core"
+import type { StoredObject, UploadItem } from "@uploadcn/core"
 import {
   BoldIcon,
   Heading1Icon,
   Heading2Icon,
   Heading3Icon,
+  ImageIcon,
   ItalicIcon,
   ListIcon,
   ListOrderedIcon,
@@ -21,6 +25,8 @@ import { Button } from "#/components/ui/button"
 import { Separator } from "#/components/ui/separator"
 import { cn } from "#/lib/utils"
 import { Skeleton } from "#/components/ui/skeleton"
+import { Upload, UploadTrigger } from "#/components/ui/upload"
+import { toast } from "#/components/ui/toast"
 
 type RichTextEditorProps = {
   value: string
@@ -65,6 +71,11 @@ export function RichTextEditor({
         placeholder,
         emptyEditorClass: "is-editor-empty first:before:text-muted-foreground!",
       }),
+      Image.configure({
+        inline: false,
+        allowBase64: false,
+        HTMLAttributes: { class: "rounded-lg" },
+      }),
     ],
     content: value,
     onUpdate: ({ editor: e }) => {
@@ -85,6 +96,26 @@ export function RichTextEditor({
       editor.commands.setContent(value, { emitUpdate: false })
     }
   }, [editor, value])
+
+  const imageAdapter = React.useMemo(
+    () =>
+      s3Adapter({
+        endpoint: "/api/upload",
+        headers: { "x-upload-purpose": "editor" },
+      }),
+    [],
+  )
+
+  const handleImageUpload = React.useCallback(
+    (item: UploadItem<StoredObject>) => {
+      const url = item.result?.url
+
+      if (!editor || !url) return
+
+      editor.chain().focus().setImage({ src: url, alt: item.file.name }).run()
+    },
+    [editor],
+  )
 
   if (!editor) {
     return <Skeleton className="min-h-74" />
@@ -194,6 +225,31 @@ export function RichTextEditor({
         >
           <MinusIcon />
         </ToolbarButton>
+
+        <Upload<StoredObject>
+          adapter={imageAdapter}
+          accept="image/jpeg,image/png,image/webp"
+          maxSize={25 * 1024 * 1024}
+          multiple={false}
+          className="contents"
+          onSuccess={handleImageUpload}
+          onError={(item, error) => {
+            toast.add({
+              type: "error",
+              title: "Nepavyko įkelti nuotraukos",
+              description: `${item.file.name}: ${error.message}`,
+            })
+          }}
+        >
+          <UploadTrigger
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Įkelti nuotrauką"
+            title="Įkelti nuotrauką"
+          >
+            <ImageIcon />
+          </UploadTrigger>
+        </Upload>
 
         <Separator orientation="vertical" className="mx-1 h-6" />
 

@@ -41,10 +41,13 @@ function buildUploadRoute() {
         throw new UploadRouteError("Unauthorized", 401)
       }
 
+      const purposeHeader = request.headers.get("x-upload-purpose")
       const purpose =
-        request.headers.get("x-upload-purpose") === "avatar"
+        purposeHeader === "avatar"
           ? "avatar"
-          : "gallery"
+          : purposeHeader === "editor"
+            ? "editor"
+            : "gallery"
 
       if (purpose === "gallery" && session.user.role !== "ADMIN") {
         throw new UploadRouteError("Forbidden", 403)
@@ -81,7 +84,7 @@ function buildUploadRoute() {
             .update(user)
             .set({ image: publicUrl })
             .where(eq(user.id, authData.userId))
-        } else {
+        } else if (authData.purpose === "gallery") {
           const existing = await db.query.image.findFirst({
             where: eq(image.url, publicUrl),
           })

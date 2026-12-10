@@ -519,7 +519,7 @@ function UploadItemMediaBadge() {
       aria-hidden
       data-slot="upload-item-media-badge"
       className={cn(
-        "animate-in ring-card zoom-in-50 absolute -right-1 -bottom-1 flex size-4 items-center justify-center rounded-full ring-2 duration-300 motion-reduce:animate-none [&_svg]:!size-4",
+        "animate-in ring-card zoom-in-50 absolute -right-1 -bottom-1 flex size-4 items-center justify-center rounded-full ring-2 duration-300 motion-reduce:animate-none [&_svg]:size-4!",
         failed
           ? "bg-destructive text-white"
           : "bg-primary text-primary-foreground",
