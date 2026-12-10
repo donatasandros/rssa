@@ -4,7 +4,7 @@ import { category, comment, post, user } from "#/lib/db/schema"
 import { env } from "#/lib/env"
 import { createServerFn } from "@tanstack/react-start"
 import { getRequestHeaders } from "@tanstack/react-start/server"
-import { and, count, desc, eq, ne, sql } from "drizzle-orm"
+import { count, desc, eq } from "drizzle-orm"
 import * as z from "zod"
 import { profileAvatarSchema, profileNameSchema } from "./schemas"
 import type { UserProfile } from "./types"
@@ -73,18 +73,6 @@ export const updateProfile = createServerFn({ method: "POST" })
 
     if (!session) {
       throw new Error("Unauthorized")
-    }
-
-    const existingName = await db.query.user.findFirst({
-      where: and(
-        ne(user.id, session.user.id),
-        sql`lower(${user.name}) = lower(${data.name})`,
-      ),
-      columns: { id: true },
-    })
-
-    if (existingName) {
-      throw new Error("Toks slapyvardis jau užimtas")
     }
 
     await db
