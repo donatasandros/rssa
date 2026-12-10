@@ -15,6 +15,7 @@ import { Button } from "#/components/ui/button"
 import { seoMeta } from "#/lib/seo"
 import React from "react"
 import { Spinner } from "#/components/ui/spinner"
+import { FacebookIcon } from "#/components/facebook-icon"
 
 type OptionItem = {
   icon: React.ReactNode
@@ -37,7 +38,7 @@ const options = [
     url: "tel:+37061462604",
   },
   {
-    icon: <PhoneIcon />,
+    icon: <FacebookIcon />,
     title: "Facebook",
     description: "RSŠA",
     url: "https://www.facebook.com/RespublikineSportinioSaudymoAsociacija",
